@@ -6,7 +6,7 @@
    Stratégie V7.0 : réseau d'abord (délai max 3 s) pour le code applicatif afin de servir directement la dernière version à l'ouverture,
    avec repli transparent sur le cache hors ligne ou réseau lent ; cache d'abord pour les affiches (noms empreintés).
    Pour publier une mise à jour : changer VERSION ci-dessous ET VERSION_PAGE dans index.html (même valeur). */
-var VERSION = "atelier-commandes-v7-0";
+var VERSION = "atelier-commandes-v7-0-1";
 var FICHIERS = ["./", "index.html", "relais-github.js", "messages-envois.js", "affiches.js", "citations.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "wave/carte-wave.png"];
 
 self.addEventListener("install", function (e) {

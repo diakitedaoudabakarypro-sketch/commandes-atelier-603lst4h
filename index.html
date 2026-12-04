@@ -11,7 +11,8 @@
 <title>Commandes du soir</title>
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <!--
-  AUT-05 · V7.0 · 2026-12-04 · INTERNE · CONFIDENTIEL dès qu'un numéro de client est saisi
+  AUT-05 · V7.0.1 · 2026-12-04 · INTERNE · CONFIDENTIEL dès qu'un numéro de client est saisi
+  V7.0.1 (2026-12-04) : retrait de la ligne d'astuce « ajoutez notre numéro… » du message Wave (demande de l'équipe, lien déjà cliquable).
   V7.0 (2026-12-04) : Bâtiment T au Centre (A → T) ; historique et traçabilité quotidienne des commandes (suppression logique avec section
   « Commandes supprimées » et restauration, versions avant/après dans « Commandes modifiées », « Journal des activités » chronologique,
   conservation sur GitHub et export/import, séparation tactile et confirmation avant suppression) ; textes clients plus chaleureux avec emojis
@@ -1129,7 +1130,7 @@
   "use strict";
 
   /* ---------- Données de référence ---------- */
-  var VERSION_PAGE = "atelier-commandes-v7-0";   // = VERSION de sw.js ; comparé à l'ouverture pour la mise à jour automatique
+  var VERSION_PAGE = "atelier-commandes-v7-0-1";   // = VERSION de sw.js ; comparé à l'ouverture pour la mise à jour automatique
   var CLE = "atelier_commandes_v1", CLE_UI = "atelier_commandes_ui_v1";
   var LETTRES = "ABCDEFGHJKLMNOPQRT".split("");                 // Centre : A à T, sans I ni S (bâtiment T ajouté en V7.0)
   var NOMBRES = []; for (var i = 1; i <= 17; i++) NOMBRES.push(String(i));   // Sud : 1 à 17
@@ -2854,8 +2855,7 @@
       "💳 Montant à régler : *" + affiche + " FCFA*\n" +
       "🔗 *_Payer en un clic avec Wave :_*\n" +
       WAVE_LIEN + montant + "\n\n" +
-      "Merci beaucoup pour votre confiance 🤎\n" +
-      "_(Astuce : ajoutez notre numéro à vos contacts si le lien n’est pas encore cliquable.)_";
+      "Merci beaucoup pour votre confiance 🤎";
   }
   function libelleWave(q) {
     return ARTICLES_WAVE.filter(function (p) { return q[p]; }).map(function (p) {
