@@ -46,6 +46,8 @@
     Après la réponse : phrase du soir vers nos congés, ou citation connue sur la persévérance. Cagnotte (pourcentage, congés, internet,
     épargne en %), calendrier des soirs (touchez un soir pour le cocher), citation du jour (../citations.js). Jamais de charges ici.
   V2.3 (D-101) : mise à jour toute seule (au retour sur l'écran ou hors service), plus besoin de toucher « Actualiser ».
+  V2.4 (2026-12-04) : mise à jour automatique dès l'ouverture si aucun bandeau ni envoi « Prête » en attente ; updateViaCache:"none" ;
+    restauration d'une commande retirée dans l'application Commande la retire proprement de « Retirées par l'équipe ce soir ».
 -->
 <style>
   :root { --fond:#F7EFE3; --carte:#FFFFFF; --carte2:#FBF5EC; --encre:#1C120C; --doux:#6B5A4A; --bord:rgba(60,40,20,.14);
@@ -371,7 +373,7 @@
 <script>
 (function () {
   "use strict";
-  var VERSION_PAGE = "atelier-cuisine-v2-3";   // = VERSION de cuisine/sw.js ; si sw.js en ligne a une autre valeur, une mise à jour est publiée
+  var VERSION_PAGE = "atelier-cuisine-v2-4";   // = VERSION de cuisine/sw.js ; si sw.js en ligne a une autre valeur, une mise à jour est publiée
   var PROPRIETAIRE = "diakitedaoudabakarypro-sketch", DEPOT = "atelier-cuisine";
   var CLE_STOCKAGE = "atelier_cuisine_cle_v1", CLE_VUES = "atelier_cuisine_vues_v1", CLE_ATTENTE = "atelier_cuisine_attente_v1", CLE_REGLAGES = "atelier_cuisine_reglages_v1";
   var DECALAGE_H = 4, INTERVALLE = 4000, RAPPEL = 30000, RAPPELS_MAX = 4, VERIF_VERSION = 10 * 60000;
@@ -544,6 +546,7 @@
     var vivantes = {}, maintenant = Date.now(), nouveaux = [], aRefaire = [];
     commandes.forEach(function (c) {
       vivantes[c.id] = true;
+      if (vues.retirees.length) vues.retirees = vues.retirees.filter(function (r) { return r.id !== c.id; });   // V2.4 : commande restaurée par l'équipe
       var avant = vues.ids[c.id], ph = photo(c);
       vues.ids[c.id] = ph;
       if (c.livre) { delete vues.marques[c.id]; return; }
@@ -1105,19 +1108,24 @@
   /* V2.3 (D-101, demande de l'équipe : « aucune tâche technique pour la cuisine ») : la nouvelle version s'installe TOUTE SEULE,
      au retour sur l'écran ou hors service (4 h – 16 h), jamais pendant qu'un bandeau attend « J'ai vu » ni avec un « Prête » pas encore envoyé.
      (Après un rechargement, l'iPhone redemande un toucher pour le son : c'est pourquoi on ne recharge pas en plein service.) « Actualiser » reste en secours. */
-  var majDispo = false;
+  var majDispo = false, majVersionCible = "";
   function appliquerMaj(auRetour) {
     if (!majDispo || !/^https?:$/.test(location.protocol)) return false;
     var h = new Date().getHours(), horsService = h >= 4 && h < 16;
-    if (vues.evts.length || Object.keys(enAttente).length || !(auRetour || horsService)) return false;
-    try { var d = +sessionStorage.getItem("atelier_cuisine_maj") || 0; if (Date.now() - d < 10 * 60000) return false; sessionStorage.setItem("atelier_cuisine_maj", String(Date.now())); } catch (e) { return false; }
+    if (vues.evts.length || Object.keys(enAttente).length || saisieStock || !(auRetour || horsService)) return false;
+    try {
+      var cle = "atelier_cuisine_maj_" + (majVersionCible || "v");
+      var d = +sessionStorage.getItem(cle) || 0;
+      if (Date.now() - d < 60000) return false;
+      sessionStorage.setItem(cle, String(Date.now()));
+    } catch (e) { return false; }
     location.reload(); return true;
   }
   function verifierVersion(auRetour) {
     if (!/^https?:$/.test(location.protocol)) return;
     fetch("sw.js", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
       var v = /VERSION = "([^"]+)"/.exec(t || "");
-      if (v && v[1] !== VERSION_PAGE) { majDispo = true; $("alerteMaj").hidden = false; appliquerMaj(auRetour === true); }
+      if (v && v[1] !== VERSION_PAGE) { majDispo = true; majVersionCible = v[1]; $("alerteMaj").hidden = false; appliquerMaj(auRetour === true); }
     }).catch(function () {});
   }
   $("btnMaj").addEventListener("click", function () { location.reload(); });   // réglages, « Prête » en attente et nouveautés sont gardés dans le téléphone
@@ -1129,13 +1137,13 @@
     rendre(); majReglages(); garderEcran(); lireTout();
     clearInterval(boucle); boucle = setInterval(lireTout, INTERVALLE);   // aussi en arrière-plan : le téléphone ralentit lui-même la cadence
     rendreConges(); lireConges(); clearInterval(boucleConges); boucleConges = setInterval(lireConges, 15000);   // V2.2 : bilan, suivi et coches
-    setTimeout(verifierVersion, 5000);
+    setTimeout(function () { verifierVersion(true); }, 1500);   // V2.4 : mise à jour auto dès l'ouverture si rien n'est en attente
   }
   document.addEventListener("visibilitychange", function () { if (!document.hidden && gh) { lireTout(); lireConges(); garderEcran(); verifierVersion(true); } });
   window.addEventListener("online", function () { if (gh) lireTout(); });
 
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(function () {}); });
   }
 
   var cle = lire(CLE_STOCKAGE);

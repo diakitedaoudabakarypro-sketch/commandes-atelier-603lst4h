@@ -11,7 +11,11 @@
 <title>Commandes du soir</title>
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <!--
-  AUT-05 · V6.13.1 · 2026-11-08 · INTERNE · CONFIDENTIEL dès qu'un numéro de client est saisi
+  AUT-05 · V7.0 · 2026-12-04 · INTERNE · CONFIDENTIEL dès qu'un numéro de client est saisi
+  V7.0 (2026-12-04) : Bâtiment T au Centre (A → T) ; historique et traçabilité quotidienne des commandes (suppression logique avec section
+  « Commandes supprimées » et restauration, versions avant/après dans « Commandes modifiées », « Journal des activités » chronologique,
+  conservation sur GitHub et export/import, séparation tactile et confirmation avant suppression) ; textes clients plus chaleureux avec emojis
+  et formatage natif WhatsApp (*prix FCFA*, *_liens_*) ; mise à jour automatique sécurisée à l'ouverture sans perte de saisie.
   Suivi des commandes : saisie (site, résidence, chambre, pack, numéro du client), liste rangée dans l'ordre de livraison, « Livré », totaux à préparer,
   envoi de la liste à la partenaire sur WhatsApp, BILAN (jour par jour et total), sauvegardes.
   V2 : une soirée = un enregistrement daté (la date change toute seule, une soirée finit à 4 h du matin) ; plus de « clôture » ;
@@ -481,10 +485,10 @@
   .l-paie .montant small { display:block; font-size:12.5px; color:var(--doux); font-weight:600; }
   .l-paie button.pay { flex:none; min-height:50px; min-width:118px; padding:0 16px; font-size:16px; margin:0; border-radius:12px; }
   .l-paie button.pay.du { background:var(--carte); }
-  .ligne.v3 .liens.v611 { display:flex; gap:6px; margin:8px 0 0; }
-  .liens.v611 button { flex:1 1 0; min-height:44px; padding:0 8px; font-size:14px; font-weight:700; border-radius:12px; background:var(--carte2); border:1.5px solid var(--bord); color:var(--encre); text-decoration:none; }
+  .ligne.v3 .liens.v611 { display:flex; gap:10px; margin:12px 0 0; }
+  .liens.v611 button { flex:1 1 0; min-height:46px; padding:0 10px; font-size:14px; font-weight:700; border-radius:12px; background:var(--carte2); border:1.5px solid var(--bord); color:var(--encre); text-decoration:none; }
   .liens.v611 button.ecrire { border-color:var(--or); }
-  .liens.v611 button.danger { color:var(--alerte); }
+  .liens.v611 button.danger { flex:0.85 1 0; margin-left:10px; color:var(--alerte); border-color:rgba(154,52,18,.5); background:rgba(154,52,18,.06); }
   .classement { margin:0 0 10px; }
   .classement button { min-height:42px; font-size:15px; }
   .pack-tete b { font-size:18px; }
@@ -618,6 +622,51 @@
   .obj-cuisine b { color:var(--encre); }
   .obj-cuisine .retour { flex-basis:100%; }
   .obj-cuisine .retour:empty { display:none; }
+
+  /* ===== V7.0 : historique quotidien, commandes modifiées, supprimées, journal et confirmation ===== */
+  .badges-cmd { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; align-items:center; }
+  .badges-cmd:empty { display:none; }
+  .badges-cmd .prete-badge { margin-top:0; }
+  button.modif-badge { min-height:28px; padding:2px 9px; font-size:11.5px; font-weight:800; border-radius:999px; background:rgba(29,78,216,.12); color:#1D4ED8; border:1px solid rgba(29,78,216,.3); }
+  @media (prefers-color-scheme: dark) { button.modif-badge { background:rgba(147,197,253,.16); color:#93C5FD; border-color:rgba(147,197,253,.35); } }
+  .histo-tete { width:100%; margin-top:12px; justify-content:space-between; border-radius:14px; background:var(--carte2); border:1px solid var(--bord); min-height:50px; }
+  .histo-tete.suppr-tete { border-color:rgba(154,52,18,.35); }
+  .liste-section { border:1px solid var(--bord); border-radius:14px; overflow:hidden; margin-top:8px; background:var(--carte); }
+  .carte-histo { padding:12px; border-bottom:1px solid var(--bord); }
+  .carte-histo:last-child { border-bottom:0; }
+  .ch-tete { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  .ch-tete b { font-size:15.5px; }
+  .ch-statut { font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:999px; background:var(--carte2); border:1px solid var(--bord); color:var(--doux); }
+  .ch-statut.en_cours { background:rgba(212,162,76,.18); color:var(--accent); border-color:var(--or); }
+  .ch-statut.livree { background:rgba(47,107,31,.13); color:var(--ok); border-color:transparent; }
+  .ch-statut.supprimee { background:rgba(154,52,18,.12); color:var(--alerte); border-color:transparent; }
+  .ch-meta { font-size:13px; color:var(--doux); margin-top:3px; }
+  .diff-bloc { margin-top:8px; padding:8px 10px; border-radius:10px; background:var(--carte2); border-left:3px solid var(--or); font-size:13.5px; }
+  .diff-bloc small { display:block; color:var(--doux); font-weight:700; margin-bottom:4px; }
+  .diff-ligne { margin:2px 0; line-height:1.35; }
+  .diff-avant { color:var(--alerte); }
+  .diff-apres { color:var(--ok); font-weight:700; }
+  .histo-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; align-items:center; }
+  .histo-actions button { min-height:44px; font-size:14px; padding:0 14px; }
+  .histo-actions button.restaurer { background:var(--ok); color:var(--livre-texte); }
+  .histo-actions button.suppr-def { margin-left:auto; background:transparent; color:var(--alerte); border:1.5px solid rgba(154,52,18,.45); font-size:13px; }
+  .evt-ligne { padding:10px 12px; border-bottom:1px solid var(--bord); font-size:14px; }
+  .evt-ligne:last-child { border-bottom:0; }
+  .evt-tete { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .evt-heure { font-size:12.5px; font-weight:800; color:var(--doux); font-variant-numeric:tabular-nums; }
+  .evt-tag { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; padding:2px 8px; border-radius:999px; background:var(--carte2); color:var(--encre); border:1px solid var(--bord); }
+  .evt-tag.creation { background:rgba(212,162,76,.2); color:var(--accent); border-color:transparent; }
+  .evt-tag.modification { background:rgba(29,78,216,.14); color:#1D4ED8; border-color:transparent; }
+  .evt-tag.suppression, .evt-tag.suppression_definitive, .evt-tag.remise_a_zero { background:rgba(154,52,18,.14); color:var(--alerte); border-color:transparent; }
+  .evt-tag.restauration, .evt-tag.livraison, .evt-tag.paiement, .evt-tag.prete_cuisine { background:rgba(47,107,31,.14); color:var(--ok); border-color:transparent; }
+  @media (prefers-color-scheme: dark) { .evt-tag.modification { background:rgba(147,197,253,.18); color:#93C5FD; } }
+  .evt-resume { margin-top:4px; font-weight:600; }
+  .evt-details { margin-top:4px; font-size:13px; color:var(--doux); padding-left:10px; border-left:2px solid var(--bord); }
+  .suppr-boite { padding:12px; border-radius:12px; background:var(--carte2); border:1px solid var(--bord); margin:12px 0; font-size:15px; }
+  .suppr-boite b { display:block; font-size:17px; margin-bottom:4px; }
+  .suppr-actions { display:flex; flex-direction:column; gap:12px; margin-top:16px; }
+  .suppr-actions button { width:100%; min-height:52px; font-size:16px; }
+  .histo-vide-box { padding:14px 12px; font-size:14px; color:var(--doux); text-align:center; }
 </style>
 </head>
 <body data-vue="saisir">
@@ -704,6 +753,15 @@
 
     <button type="button" class="livrees-tete" id="btnLivrees" aria-expanded="true"><span id="texteLivrees">Livrées (0)</span><span class="bascule" id="flecheLivrees">Masquer</span></button>
     <div class="liste-livrees" id="listeLivrees"></div>
+
+    <button type="button" class="histo-tete" id="btnModifiees" aria-expanded="false" hidden><span id="texteModifiees">Commandes modifiées (0)</span><span class="bascule" id="flecheModifiees">Afficher</span></button>
+    <div class="liste-section" id="listeModifiees" hidden></div>
+
+    <button type="button" class="histo-tete suppr-tete" id="btnSupprimees" aria-expanded="false" hidden><span id="texteSupprimees">Commandes supprimées (0)</span><span class="bascule" id="flecheSupprimees">Afficher</span></button>
+    <div class="liste-section" id="listeSupprimees" hidden></div>
+
+    <button type="button" class="histo-tete" id="btnJournal" aria-expanded="false" hidden><span id="texteJournal">Journal des activités (0)</span><span class="bascule" id="flecheJournal">Afficher</span></button>
+    <div class="liste-section" id="listeJournal" hidden></div>
 
     <details class="outils" id="outils">
       <summary>Outils</summary>
@@ -1007,6 +1065,36 @@
     <button type="button" class="lien danger-lien" id="btnSupprMsg">Supprimer ce message</button>
   </div>
 </div>
+<div class="voile info" id="voileSuppr" hidden>
+  <div class="feuille info" role="dialog" aria-modal="true" aria-labelledby="titreSuppr">
+    <div class="feuille-tete"><h2 id="titreSuppr">Supprimer cette commande ?</h2><button type="button" class="lien" id="btnFermerSuppr">Fermer</button></div>
+    <div class="suppr-boite" id="resumeSuppr"></div>
+    <p class="aide" id="noteSuppr">Elle sera placée dans « Commandes supprimées » et restera restaurable à tout moment.</p>
+    <div class="suppr-actions">
+      <button type="button" class="principal" id="btnAnnulerSuppr">Garder la commande</button>
+      <button type="button" class="danger plein" id="btnConfirmerSuppr">Déplacer dans Supprimées</button>
+    </div>
+  </div>
+</div>
+<div class="voile info" id="voileSupprDef" hidden>
+  <div class="feuille info" role="dialog" aria-modal="true" aria-labelledby="titreSupprDef">
+    <div class="feuille-tete"><h2 id="titreSupprDef">Suppression définitive</h2><button type="button" class="lien" id="btnFermerSupprDef">Fermer</button></div>
+    <div class="suppr-boite" id="resumeSupprDef"></div>
+    <p class="aide" id="noteSupprDef">Cette commande ne pourra plus être restaurée. L’action restera tracée dans le journal des activités.</p>
+    <div class="suppr-actions">
+      <button type="button" class="principal" id="btnAnnulerSupprDef">Annuler</button>
+      <button type="button" class="danger plein" id="btnConfirmerSupprDef">Supprimer définitivement</button>
+    </div>
+  </div>
+</div>
+<div class="voile info" id="voileHistoCmd" hidden>
+  <div class="feuille info" role="dialog" aria-modal="true" aria-labelledby="titreHistoCmd">
+    <div class="feuille-tete"><h2 id="titreHistoCmd">Historique de la commande</h2><button type="button" class="lien" id="btnFermerHistoCmd">Fermer</button></div>
+    <p class="resume" id="resumeHistoCmd"></p>
+    <div id="corpsHistoCmd"></div>
+    <button type="button" class="principal" id="btnOkHistoCmd">Fermer</button>
+  </div>
+</div>
 <div class="voile info" id="voileInfo" hidden>
   <div class="feuille info" role="dialog" aria-modal="true" aria-labelledby="titreInfo">
     <div class="feuille-tete"><h2 id="titreInfo"></h2><button type="button" class="lien" id="btnFermerInfo">Fermer</button></div>
@@ -1024,7 +1112,7 @@
 <template id="info-zero" data-titre="Remise à zéro"><ul><li>Il n’y a pas de « clôture » : chaque soirée a son propre enregistrement et le jour suivant démarre tout seul.</li><li>Ce bouton efface seulement les commandes du jour affiché, après avoir créé un fichier de sauvegarde.</li><li>Les commandes effacées restent <b>récupérables pendant 30 jours</b>.</li></ul></template>
 <template id="info-donnees" data-titre="Sauvegarde GitHub"><ul><li>En fin de soirée, le bouton <b>« La vente est finie »</b> (onglet Bilan) enregistre toutes les commandes du jour, numéros et paiements compris, avec le bilan, dans ton dépôt privé <b>atelier-donnees</b>.</li><li>« Sur GitHub » ne s’affiche qu’après vérification : GitHub renvoie l’empreinte du fichier, l’application la compare.</li><li>Sans réseau, l’envoi reste en attente et repart tout seul.</li><li>Les contacts de l’onglet Envois et l’historique des envois sont aussi gardés dans ce dépôt.</li><li>Cette clé ne va <b>que sur ton téléphone</b>, jamais sur celui de la cuisine.</li></ul></template>
 <template id="info-messages" data-titre="Messages"><ul><li>Touche un jour pour voir <b>son message</b> (pour les contacts ou pour le groupe) et <b>la légende de sa vidéo</b>. Aujourd’hui est choisi tout seul.</li><li>Le lundi, le mardi et le mercredi ont deux idées, qui alternent chaque semaine : celle de la semaine est signalée.</li><li><b>Copier</b> met le texte dans le presse-papiers ; <b>Envoyer</b> ouvre l’onglet Envois sur ce message (contacts un par un, ou le groupe).</li><li>Toucher le texte l’ouvre en entier.</li><li><b>Envoyés par jour</b> : ce qui est parti chaque jour (14 derniers jours) : le message, combien de contacts et à quelles heures, le groupe et l’heure. C’est l’historique des envois faits depuis l’onglet Envois.</li></ul></template>
-<template id="info-envois" data-titre="Envois"><ul><li>Ici, on <b>envoie</b>. Le message du jour est choisi tout seul ; <b>« Changer »</b> ouvre l’onglet Messages pour en prendre un autre.</li><li>Lire en entier, <b>copier</b>, <b>modifier</b> ou créer un <b>nouveau message</b> : onglet <b>Messages</b> (tes messages sont dans « Perso »). Tes textes sont gardés dans le téléphone et dans ton dépôt privé.</li><li><b>Affiches</b> : celles du message choisi sont sous le texte. Touche-en une, puis <b>Partager</b> : choisis WhatsApp, puis le groupe, un contact ou ton statut. Une affiche « groupe » part avec le message en légende. « Toutes les affiches » montre aussi celles de fin de soirée et des autres jours.</li><li>Toucher un contact permet de le <b>renommer</b>, de <b>changer son numéro</b>, de lui donner sa <b>chambre</b> ou de le supprimer. Depuis « Clients d’hier », il s’ajoute au carnet avec sa chambre.</li><li>Les contacts sont <b>rangés</b> : d’abord ceux qui ont un nom (A → Z), puis ceux qui ont une chambre (Centre A → R, puis Sud 1 → 17), enfin ceux sans nom. « Envoyer au suivant » suit cet ordre. Recherche possible par chambre : « A17 », « 6 15 ».</li><li>Tous les envois ouvrent <b>WhatsApp Business</b>.</li><li><b>Contacts</b> : « Envoyer au suivant » ouvre WhatsApp sur le prochain contact, message déjà écrit, et le coche.</li><li><b>Clients d’hier</b> : les clients de la veille qui ont laissé leur numéro, pour la relance (merci et avis).</li><li><b>Groupe</b> : le message est copié et le groupe s’ouvre ; colle-le.</li><li>Les envois du jour sont gardés dans le téléphone et dans le dépôt privé (historique).</li></ul></template>
+<template id="info-envois" data-titre="Envois"><ul><li>Ici, on <b>envoie</b>. Le message du jour est choisi tout seul ; <b>« Changer »</b> ouvre l’onglet Messages pour en prendre un autre.</li><li>Lire en entier, <b>copier</b>, <b>modifier</b> ou créer un <b>nouveau message</b> : onglet <b>Messages</b> (tes messages sont dans « Perso »). Tes textes sont gardés dans le téléphone et dans ton dépôt privé.</li><li><b>Affiches</b> : celles du message choisi sont sous le texte. Touche-en une, puis <b>Partager</b> : choisis WhatsApp, puis le groupe, un contact ou ton statut. Une affiche « groupe » part avec le message en légende. « Toutes les affiches » montre aussi celles de fin de soirée et des autres jours.</li><li>Toucher un contact permet de le <b>renommer</b>, de <b>changer son numéro</b>, de lui donner sa <b>chambre</b> ou de le supprimer. Depuis « Clients d’hier », il s’ajoute au carnet avec sa chambre.</li><li>Les contacts sont <b>rangés</b> : d’abord ceux qui ont un nom (A → Z), puis ceux qui ont une chambre (Centre A → T, puis Sud 1 → 17), enfin ceux sans nom. « Envoyer au suivant » suit cet ordre. Recherche possible par chambre : « A17 », « 6 15 ».</li><li>Tous les envois ouvrent <b>WhatsApp Business</b>.</li><li><b>Contacts</b> : « Envoyer au suivant » ouvre WhatsApp sur le prochain contact, message déjà écrit, et le coche.</li><li><b>Clients d’hier</b> : les clients de la veille qui ont laissé leur numéro, pour la relance (merci et avis).</li><li><b>Groupe</b> : le message est copié et le groupe s’ouvre ; colle-le.</li><li>Les envois du jour sont gardés dans le téléphone et dans le dépôt privé (historique).</li></ul></template>
 <template id="info-objectifs" data-titre="Objectifs"><ul><li><b>Ce soir, pour tenir la cible</b> : ce qu’il faut vendre ce soir pour atteindre tous les objectifs à la date de fin, en tenant compte de l’avance ou du retard. « Reste » se met à jour à chaque commande.</li><li>Les ventes de chaque soir sont celles du <b>Bilan</b> (ventes estimées, sans la livraison) : rien à saisir deux fois. Touche un soir pour mettre le <b>montant réel</b> encaissé.</li><li><b>Ce soir, mets</b> : chaque vente se partage en cinq enveloppes. <b>Fournisseur d’abord</b> : chaque paquet de farine ouvert est payé en premier (vente trop petite : le manque est repris sur les ventes suivantes). Ce qui reste d’un paquet entamé se vend le lendemain, déjà payé. Le reste de la vente se partage selon tes parts (congés, internet, besoins perso, coffre), arrondi à 50 F ; les francs restants vont au coffre.</li><li><b>Paquets ouverts</b> : le nombre est proposé ; corrige-le avec − / + si ce soir-là tu en as ouvert plus ou moins.</li><li>Enveloppe <b>pleine</b> (congés, internet) : sa part va au coffre. Soir <b>sans vente</b> : rien n’est réparti, rien n’est retiré (–).</li><li><b>Objectif de vente minimum par soir</b> : l’objectif du soir ne descend jamais en dessous (par exemple 15 000 F), même si le calcul demande moins ; ce qui dépasse les objectifs est affiché « au-delà des objectifs ».</li><li>Les cagnottes sont la somme de ce que tu as mis dans chaque enveloppe, soir après soir.</li><li><b>J’ai compté mes enveloppes</b> : le vrai montant de chaque enveloppe remplace le calcul à ce soir ; une case laissée vide garde le montant calculé.</li><li>🔒 Jusqu’à la date de fin, les objectifs peuvent rester ou augmenter, <b>jamais baisser</b>, et la répartition ne peut pas gonfler l’épargne ; début, fin et épargne de départ sont fixes. Après, tout se modifie et « Nouveaux objectifs » commence un autre cycle.</li><li>Les montants sont gardés dans le téléphone et dans ton dépôt privé. L’écran cuisine reçoit seulement les pourcentages, les cagnottes congés et internet et les soirs atteints, jamais les ventes ni les charges ; un point doré montre les soirs cochés en cuisine.</li></ul></template>
 <template id="info-bilan" data-titre="Bilan"><ul><li>Montants estimés avec les prix des packs (MINI 500 F, MAXI 800 F, MÉGA 1 500 F, Nature 150 F, Nutella 200 F), <b>sans les frais de livraison</b>.</li><li>Les paiements sont ceux que tu as marqués « Payé ».</li></ul></template>
 <template id="info-wave" data-titre="Paiement Wave"><ul><li><b>QR Wave</b> : plein écran, même sans internet. Le client scanne avec son application Wave et saisit le montant.</li><li><b>Autre quantité</b> : sans limite. Packs et crêpes à l’unité (touche le nombre pour le taper), livraison <b>selon la règle</b>, <b>offerte</b> ou <b>à payer</b> (autant de livraisons que de chambres), montant en plus si besoin. Le détail s’affiche ; les <b>1 % de Wave</b> sont ajoutés tout seuls.</li><li><b>Liens</b> : choisis le site, puis touche ce que la chambre a commandé. Le message de paiement est copié, montant compris : packs + livraison + 1 % Wave.</li><li>Une seule livraison par chambre. <b>Centre</b> : 100 F, offerte dès qu’il y a un MAXI ou un MÉGA. <b>Sud</b> : 200 F, offerte avec un MÉGA.</li></ul></template>
@@ -1041,8 +1129,9 @@
   "use strict";
 
   /* ---------- Données de référence ---------- */
+  var VERSION_PAGE = "atelier-commandes-v7-0";   // = VERSION de sw.js ; comparé à l'ouverture pour la mise à jour automatique
   var CLE = "atelier_commandes_v1", CLE_UI = "atelier_commandes_ui_v1";
-  var LETTRES = "ABCDEFGHJKLMNOPQR".split("");                 // Centre : A à R, sans I
+  var LETTRES = "ABCDEFGHJKLMNOPQRT".split("");                 // Centre : A à T, sans I ni S (bâtiment T ajouté en V7.0)
   var NOMBRES = []; for (var i = 1; i <= 17; i++) NOMBRES.push(String(i));   // Sud : 1 à 17
   var SITES = { C: { nom: "Centre", heure: "19h30", residences: LETTRES, classe: "" },
                 S: { nom: "Sud", heure: "20h30", residences: NOMBRES, classe: "sud" } };
@@ -1093,11 +1182,18 @@
   var CLE_V1 = "atelier_commandes_v1", CLE_UI = "atelier_commandes_ui_v1";
   function lire(cle) { try { return localStorage.getItem(cle); } catch (e) { stockageOK = false; return null; } }
   function ecrire(cle, val) { try { localStorage.setItem(cle, val); return true; } catch (e) { stockageOK = false; return false; } }
+  function jourStruct(e, j) {
+    if (!e.jours[j] || typeof e.jours[j] !== "object") e.jours[j] = { commandes: [], supprimees: [], journal: [] };
+    if (!Array.isArray(e.jours[j].commandes)) e.jours[j].commandes = [];
+    if (!Array.isArray(e.jours[j].supprimees)) e.jours[j].supprimees = [];
+    if (!Array.isArray(e.jours[j].journal)) e.jours[j].journal = [];
+    return e.jours[j];
+  }
   function brancher(e) {   // « commandes » et « soiree » désignent toujours le jour affiché
     Object.defineProperty(e, "soiree", { get: function () { return this.jourVu; }, set: function (v) { this.jourVu = v; }, enumerable: false, configurable: true });
     Object.defineProperty(e, "commandes", {
-      get: function () { return (this.jours[this.jourVu] || (this.jours[this.jourVu] = { commandes: [] })).commandes; },
-      set: function (v) { (this.jours[this.jourVu] || (this.jours[this.jourVu] = { commandes: [] })).commandes = v; },
+      get: function () { return jourStruct(this, this.jourVu).commandes; },
+      set: function (v) { jourStruct(this, this.jourVu).commandes = v; },
       enumerable: false, configurable: true });
     return e;
   }
@@ -1113,7 +1209,7 @@
       if (!b.saisie || typeof b.saisie !== "object") b.saisie = { site: "", res: "" };
       if (!b.sauvegarde || typeof b.sauvegarde !== "object") b.sauvegarde = { jours: {} };
       if (!b.sauvegarde.jours || typeof b.sauvegarde.jours !== "object") b.sauvegarde.jours = {};
-      Object.keys(b.jours).forEach(function (j) { if (!b.jours[j] || !Array.isArray(b.jours[j].commandes)) b.jours[j] = { commandes: [] }; });
+      Object.keys(b.jours).forEach(function (j) { jourStruct(b, j); });
       return b;
     } catch (e) { return null; }
   }
@@ -1123,7 +1219,7 @@
       var o = JSON.parse(brut); if (!o || !Array.isArray(o.commandes)) return null;
       var e = vide(), jour = /^\d{4}-\d{2}-\d{2}$/.test(o.soiree || "") ? o.soiree : soireeCourante();
       var liste = o.commandes.map(validerCommande).filter(Boolean);
-      if (liste.length) e.jours[jour] = { commandes: liste };
+      if (liste.length) e.jours[jour] = { commandes: liste, supprimees: [], journal: [] };
       if (Array.isArray(o.histo)) e.histo = o.histo;
       if (o.saisie && typeof o.saisie === "object") e.saisie = o.saisie;
       if (liste.length) avertissements.push("Les " + plur(liste.length, "commande", "commandes") + " de la version 1 ont été reprises (" + nomJour(jour) + ").");
@@ -1140,7 +1236,7 @@
     return e || migrerV1() || vide();
   }
   var etat = charger();
-  var ui = { filtre: "tous", classe: "tournee", vue: "saisir", livreesOuvert: true, partenaire: "", livreur: "m", dernierMsg: "m1", avecNumeros: false, waveSite: "C" };
+  var ui = { filtre: "tous", classe: "tournee", vue: "saisir", livreesOuvert: true, modifieesOuvert: false, supprimeesOuvert: false, journalOuvert: false, partenaire: "", livreur: "m", dernierMsg: "m1", avecNumeros: false, waveSite: "C" };
   try { var u = JSON.parse(lire(CLE_UI) || "{}"); for (var cle in u) if (cle in ui) ui[cle] = u[cle]; } catch (e) {}
   function sauverUi() { ecrire(CLE_UI, JSON.stringify(ui)); }
 
@@ -1167,8 +1263,11 @@
   function donnees() {
     return JSON.stringify({ v: 2, maj: etat.maj, jours: etat.jours, corbeille: etat.corbeille, histo: etat.histo, saisie: etat.saisie, sauvegarde: etat.sauvegarde });
   }
-  function nettoyer() {   // jours vides oubliés ; corbeille : 30 jours, 20 suppressions au plus
-    Object.keys(etat.jours).forEach(function (j) { if (!etat.jours[j].commandes.length && j !== etat.jourVu) delete etat.jours[j]; });
+  function nettoyer() {   // jours vides oubliés (sauf s'ils ont des supprimées ou un journal) ; corbeille : 30 jours, 20 suppressions au plus
+    Object.keys(etat.jours).forEach(function (j) {
+      var dj = jourStruct(etat, j);
+      if (!dj.commandes.length && !dj.supprimees.length && !dj.journal.length && j !== etat.jourVu) delete etat.jours[j];
+    });
     var limite = Date.now() - 30 * 86400000;
     etat.corbeille = etat.corbeille.filter(function (x) { return x && x.efface > limite; }).slice(0, 20);
   }
@@ -1184,7 +1283,7 @@
     autoGhProgrammer();
   }
   function secoursIdb() {   // localStorage vide mais copie de secours pleine : on restaure ; ensuite seulement on écrit dans la copie
-    var nb = function (x) { return Object.keys(x.jours).reduce(function (a, j) { return a + x.jours[j].commandes.length; }, 0) + x.corbeille.length; };
+    var nb = function (x) { return Object.keys(x.jours).reduce(function (a, j) { var dj = jourStruct(x, j); return a + dj.commandes.length + dj.supprimees.length + dj.journal.length; }, 0) + x.corbeille.length; };
     var termine = function () { idbPret = true; sauver(); rendre(); };
     setTimeout(function () { if (!idbPret) { idbPret = true; } }, 3000);   // si IndexedDB ne répond pas, on n'attend pas
     idb("get").then(function (s) {
@@ -1261,6 +1360,84 @@
     return { base: base, livraison: livraison, total: base + livraison, offerte: offerte };
   }
   function prixF(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " F"; }
+  function prixFCFA(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA"; }
+
+  /* ---------- Historique, versions et traçabilité quotidienne (V7.0) ---------- */
+  var LIB_EVT = {
+    creation: "Création", modification: "Modification", suppression: "Suppression", restauration: "Restauration",
+    livraison: "Livrée", remise_en_attente: "Remise en attente", paiement: "Paiement", emballage: "Emballage",
+    prete_cuisine: "Prête en cuisine", suppression_definitive: "Suppression définitive", remise_a_zero: "Remise à zéro"
+  };
+  var LIB_STATUT = { en_cours: "En cours", livree: "Livrée", supprimee: "Supprimée" };
+  function clonerQ(q) { var r = {}; PACKS.forEach(function (p) { r[p.id] = Math.max(0, parseInt(q && q[p.id], 10) || 0); }); return r; }
+  function snapshotCommande(c, liste) {
+    var q = clonerQ(c.q), cc = compte(q), m = montantCommande(c, liste);
+    return {
+      site: c.site, res: String(c.res), chambre: String(c.chambre), q: q,
+      libelle: libelle(q), composition: composition(cc), crepes: cc.total,
+      base: m.base, livraison: m.livraison, total: m.total,
+      tel: c.tel || "", paye: !!c.paye, livre: !!c.livre, emb: !!c.emb
+    };
+  }
+  function lieuSnap(s) { return (SITES[s.site] ? SITES[s.site].nom : s.site) + " · Rés. " + s.res + " · ch. " + s.chambre; }
+  function diffSnapshots(av, ap) {
+    var d = [];
+    if (av.site !== ap.site || av.res !== ap.res || av.chambre !== ap.chambre) d.push("Lieu : " + lieuSnap(av) + " → " + lieuSnap(ap));
+    if (av.libelle !== ap.libelle) d.push("Commande : " + av.libelle + " → " + ap.libelle);
+    if (av.base !== ap.base || av.total !== ap.total) {
+      d.push("Montant : " + prixFCFA(av.total) + (av.livraison ? " (dont livr. " + prixFCFA(av.livraison) + ")" : "") + " → " + prixFCFA(ap.total) + (ap.livraison ? " (dont livr. " + prixFCFA(ap.livraison) + ")" : ""));
+    }
+    if (av.paye !== ap.paye) d.push("Paiement : " + (av.paye ? "Payé" : "Non payé") + " → " + (ap.paye ? "Payé" : "Non payé"));
+    if ((av.tel || "") !== (ap.tel || "")) d.push("Numéro client : " + (av.tel ? (ap.tel ? "modifié" : "retiré") : "ajouté"));
+    return d;
+  }
+  function enregistrerEvenement(jourCmd, type, cmd, avant, apres, details, auteur) {
+    var now = Date.now(), jourAct = soireeDe(now);
+    var ev = {
+      id: "ev" + now.toString(36) + Math.random().toString(36).slice(2, 6),
+      cmdId: cmd ? cmd.id : null,
+      type: type,
+      t: now,
+      jourAction: jourAct,
+      jourCommande: jourCmd,
+      dateCreation: cmd ? (cmd.t || now) : now,
+      auteur: auteur || "Équipe",
+      resume: cmd ? (lieu(cmd) + " — " + libelle(cmd.q)) : "",
+      avant: avant || null,
+      apres: apres || null,
+      details: Array.isArray(details) ? details.slice() : []
+    };
+    var dj = jourStruct(etat, jourCmd);
+    dj.journal.push(ev);
+    if (dj.journal.length > 500) dj.journal = dj.journal.slice(-500);
+    if (jourAct !== jourCmd) {   // action faite un autre jour : visible dans les deux journées
+      var da = jourStruct(etat, jourAct);
+      if (!da.journal.some(function (x) { return x.id === ev.id; })) {
+        da.journal.push(ev);
+        if (da.journal.length > 500) da.journal = da.journal.slice(-500);
+      }
+    }
+    return ev;
+  }
+  function supprimeesDu(j) { return jourStruct(etat, j).supprimees; }
+  function journalDu(j) { return jourStruct(etat, j).journal; }
+  function trouverPartout(id, jour) {
+    var dj = jourStruct(etat, jour || etat.jourVu);
+    var a = dj.commandes.find(function (c) { return c.id === id; });
+    if (a) return { cmd: a, statut: a.livre ? "livree" : "en_cours", jour: jour || etat.jourVu };
+    var s = dj.supprimees.find(function (c) { return c.id === id; });
+    if (s) return { cmd: s, statut: "supprimee", jour: jour || etat.jourVu };
+    return null;
+  }
+  function evenementsDeCommande(cmdId) {
+    var vus = {}, res = [];
+    Object.keys(etat.jours).sort().forEach(function (j) {
+      jourStruct(etat, j).journal.forEach(function (ev) {
+        if (ev.cmdId === cmdId && !vus[ev.id]) { vus[ev.id] = 1; res.push(ev); }
+      });
+    });
+    return res.sort(function (a, b) { return b.t - a.t; });
+  }
 
   /* ---------- Numéro du client (facultatif) ---------- */
   function joliTel(tel) {
@@ -1288,24 +1465,40 @@
     return ok("225" + n, "157".indexOf(n.charAt(1)) < 0 ? "vérifie : les numéros mobiles commencent par 01, 05 ou 07" : "");
   }
 
-  /* ---------- Messages du livreur (MSG-LIV-01 V2) ---------- */
+  /* ---------- Messages du livreur (MSG-LIV-01 V3 — ton chaleureux + formatage WhatsApp V7.0) ---------- */
   var MESSAGES = [
-    { id: "m1", groupe: "Avant d’arriver", titre: "En route", texte: "Votre commande est en route 🥞 Je serai devant votre porte d’ici peu : merci de garder votre téléphone près de vous." },
-    { id: "m2", groupe: "Avant d’arriver", titre: "Tournée du Sud (patience)", site: "S", texte: "Ma tournée de livraison au Sud est en cours 🥞 Je livre les commandes les unes après les autres et la vôtre arrive bientôt. Merci de votre patience !" },
-    { id: "m3", groupe: "Avant d’arriver", titre: "Presque arrivé", texte: "J’arrive : votre commande sera chez vous dans quelques minutes 🥞 Merci de vous rapprocher de la porte de votre chambre." },
-    { id: "m4", groupe: "Sur place", titre: "Devant la chambre", texte: "Je suis devant la chambre {chambre} avec votre commande 🥞 Pouvez-vous m’ouvrir ?" },
-    { id: "m5", groupe: "Sur place", titre: "Personne ne répond", texte: "Je suis devant la chambre {chambre} avec votre commande, mais personne ne répond. Êtes-vous là ? Dites-moi si je patiente quelques minutes ou si je repasse un peu plus tard. Merci !" },
-    { id: "m6", groupe: "Sur place", titre: "Chambre introuvable", texte: "Je n’arrive pas à trouver votre chambre pour vous livrer votre commande. Pouvez-vous m’indiquer le bâtiment, l’étage ou un repère près de chez vous ? Merci !" },
-    { id: "m7", groupe: "Retard", titre: "Excuses pour le retard", texte: "Toutes mes excuses pour l’attente 🙏 Votre commande est bien en route et j’arrive au plus vite. Merci de votre patience et de votre compréhension." },
-    { id: "m8", groupe: "Retard", titre: "Retard avec durée", minutes: true, texte: "Toutes mes excuses pour le retard 🙏 Je serai chez vous dans environ {minutes} minutes avec votre commande. Merci de votre patience." },
-    { id: "m9", groupe: "Client absent", titre: "Je repasse", texte: "Je n’ai pas pu vous remettre votre commande à la chambre {chambre}. Je repasse à la fin de ma tournée : merci de me confirmer que vous serez là." },
-    { id: "m10", groupe: "Après la livraison", titre: "Commande livrée", texte: "Votre commande est livrée 🥞 Bon appétit ! Dites-nous ce que vous en avez pensé : votre avis nous aide à progresser. Merci de votre confiance." }
+    { id: "m0", groupe: "À la commande", titre: "Confirmation & récap", texte: "Merci beaucoup pour votre commande chez *L’Atelier des Crêpes* 🤎\n\n🧾 *Récapitulatif :*\n{detail}\n📍 {lieu}\n💳 Montant total : {montant}\n\nNous préparons vos crêpes avec soin et nous vous prévenons dès que nous sommes en route 🥞🛵" },
+    { id: "m1", groupe: "Avant d’arriver", titre: "En route", texte: "Vos crêpes chaudes sont en route 🥞🛵 J’arrive devant votre porte dans un instant ! Gardez votre téléphone à portée de main s’il vous plaît 😊" },
+    { id: "m2", groupe: "Avant d’arriver", titre: "Tournée du Sud (patience)", site: "S", texte: "Je suis en pleine tournée au Sud avec vos crêpes chaudes 🥞🛵 Je passe de chambre en chambre et j’arrive très vite chez vous. Merci beaucoup pour votre patience 🤎" },
+    { id: "m3", groupe: "Avant d’arriver", titre: "Presque arrivé", texte: "J’arrive tout près de votre bâtiment 🛵 Vos crêpes chaudes seront devant votre porte dans quelques toutes petites minutes 🥞✨" },
+    { id: "m4", groupe: "Sur place", titre: "Devant la chambre", texte: "Je suis devant la chambre *{chambre}* avec vos crêpes chaudes 🥞✨ Pouvez-vous m’ouvrir s’il vous plaît ? 😊" },
+    { id: "m5", groupe: "Sur place", titre: "Personne ne répond", texte: "Je suis devant la chambre *{chambre}* avec votre commande 🥞, mais personne ne répond pour l’instant. Êtes-vous dans les environs ? Dites-moi si je patiente quelques minutes ou si je repasse un peu plus tard 🙏" },
+    { id: "m6", groupe: "Sur place", titre: "Chambre introuvable", texte: "Je cherche votre chambre pour vous remettre vos crêpes chaudes 🥞 Pouvez-vous m’indiquer un petit repère (bâtiment, étage ou porte) près de chez vous ? Merci beaucoup 🙏" },
+    { id: "m7", groupe: "Retard", titre: "Excuses pour le retard", texte: "Toutes nos excuses pour ce petit contretemps 🙏 Vos crêpes sont bien en route et j’arrive au plus vite. Merci infiniment pour votre patience et votre compréhension 🤎" },
+    { id: "m8", groupe: "Retard", titre: "Retard avec durée", minutes: true, texte: "Toutes nos excuses pour le retard 🙏 J’arrive chez vous dans environ *{minutes} minutes* avec vos crêpes chaudes 🥞 Merci beaucoup pour votre patience 🤎" },
+    { id: "m9", groupe: "Client absent", titre: "Je repasse", texte: "Je n’ai pas pu vous remettre votre commande à la chambre *{chambre}* tout à l’heure 🙏 Je repasse à la fin de ma tournée : confirmez-moi simplement que vous serez là 😊" },
+    { id: "m10", groupe: "Après la livraison", titre: "Commande livrée", texte: "Votre commande est bien livrée 🥞✨ Régalez-vous bien ! N’hésitez pas à nous dire ce que vous en avez pensé, votre avis nous fait toujours très plaisir 🤎" }
   ];
   function premiereLigne() { return "Coucou, je suis " + (ui.livreur === "f" ? "la livreuse" : "le livreur") + " de l’Atelier des Crêpes."; }   /* « Coucou » : D-096 */
   function messagesPour(c) { return MESSAGES.filter(function (m) { return !m.site || m.site === c.site; }); }
   function messageParId(id) { return MESSAGES.filter(function (m) { return m.id === id; })[0]; }
+  function detailWhatsAppCommande(c) {
+    var parts = [];
+    PACKS.forEach(function (p) {
+      var n = c.q[p.id] || 0; if (!n) return;
+      if (p.unite) parts.push((p.id === "nutella" ? "🍫 " : "🥞 ") + n + " " + p.nom + " (*" + prixFCFA(n * PRIX[p.id]) + "*)");
+      else parts.push("📦 " + (n > 1 ? n + " × " : "") + "*" + p.nom + "* (*" + prixFCFA(n * PRIX[p.id]) + "*)");
+    });
+    return parts.join("\n");
+  }
   function texteDuMessage(m, c, minutes) {
-    var t = m.texte.split("{chambre}").join(c.chambre).split("{minutes}").join(String(minutes || "").replace(/\D/g, "") || "…");
+    var mt = montantCommande(c);
+    var t = m.texte
+      .split("{chambre}").join(c.chambre)
+      .split("{minutes}").join(String(minutes || "").replace(/\D/g, "") || "…")
+      .split("{lieu}").join(lieu(c))
+      .split("{detail}").join(detailWhatsAppCommande(c))
+      .split("{montant}").join("*" + prixFCFA(mt.total) + "*" + (mt.livraison ? " (livraison *" + prixFCFA(mt.livraison) + "* comprise)" : mt.offerte ? " (livraison offerte)" : ""));
     return premiereLigne() + "\n" + t;
   }
 
@@ -1408,9 +1601,15 @@
   $("toastAnnuler").addEventListener("click", function () { if (retablir) retablir(); fermerToast(); });
   $("toastFermer").addEventListener("click", fermerToast);
   function muter(message, action) {
-    var jour = etat.jourVu, avant = JSON.stringify(etat.commandes);
+    var jour = etat.jourVu, dj = jourStruct(etat, jour), avant = JSON.stringify({ c: dj.commandes, s: dj.supprimees, j: dj.journal });
     action(); sauver(); rendre();
-    toast(message, function () { etat.jourVu = jour; etat.commandes = JSON.parse(avant); sauver(); rendre(); }, true);
+    toast(message, function () {
+      var o = JSON.parse(avant);
+      etat.jourVu = jour;
+      var cible = jourStruct(etat, jour);
+      cible.commandes = o.c; cible.supprimees = o.s; cible.journal = o.j;
+      sauver(); rendre();
+    }, true);
   }
 
   /* ---------- Saisie ---------- */
@@ -1517,18 +1716,37 @@
     }
     try {
     if (edition) {
-      var id = edition;
+      var id = edition, jourEdit = etat.jourVu;
       muter("Commande modifiée : " + SITES[site].nom + " · " + res + " · ch. " + chambre + auto, function () {
         var c = etat.commandes.find(function (x) { return x.id === id; });
-        if (c) { c.site = site; c.res = res; c.chambre = chambre; c.q = q; c.tel = tel; if (paye !== !!c.paye) { c.paye = paye; c.tp = paye ? maintenant : null; } c.maj = maintenant; }
+        if (c) {
+          var av = snapshotCommande(c);
+          c.site = site; c.res = res; c.chambre = chambre; c.q = q; c.tel = tel;
+          if (paye !== !!c.paye) { c.paye = paye; c.tp = paye ? maintenant : null; }
+          c.maj = maintenant;
+          var ap = snapshotCommande(c);
+          var diffs = diffSnapshots(av, ap);
+          if (diffs.length) {
+            if (!Array.isArray(c.versions)) c.versions = [];
+            c.versions.push({ num: c.versions.length + 1, t: maintenant, jourAction: soireeDe(maintenant), avant: av, apres: ap, diffs: diffs });
+            if (c.versions.length > 50) c.versions = c.versions.slice(-50);
+            enregistrerEvenement(jourEdit, "modification", c, av, ap, diffs);
+          }
+        }
       });
     } else {
-      var nouvelle = { id: "c" + maintenant.toString(36) + Math.random().toString(36).slice(2, 6), site: site, res: res, chambre: chambre, q: q, tel: tel, paye: paye, tp: paye ? maintenant : null, t: maintenant, maj: maintenant, livre: false, tl: null };
-      muter("Ajouté : " + SITES[site].nom + " · " + res + " · ch. " + chambre + " — " + libelle(q) + auto, function () { etat.commandes.push(nouvelle); });
+      var jourAjout = etat.jourVu;
+      var nouvelle = { id: "c" + maintenant.toString(36) + Math.random().toString(36).slice(2, 6), site: site, res: res, chambre: chambre, q: q, tel: tel, paye: paye, tp: paye ? maintenant : null, t: maintenant, maj: maintenant, creeJour: soireeDe(maintenant), jourOp: jourAjout, livre: false, tl: null, versions: [] };
+      muter("Ajouté : " + SITES[site].nom + " · " + res + " · ch. " + chambre + " — " + libelle(q) + auto, function () {
+        etat.commandes.push(nouvelle);
+        var apN = snapshotCommande(nouvelle);
+        enregistrerEvenement(jourAjout, "creation", nouvelle, null, apN, ["Commande enregistrée : " + apN.libelle + " · " + prixFCFA(apN.total) + (paye ? " (Payé)" : " (Non payé)")]);
+      });
     }
     } finally { viderSaisie(); majForm(); }   // V6.18 : packs à zéro, chambre et numéro vides, « Non payé », même si un affichage échoue
     vibrer(25);
     noterChangement();
+    if (typeof appliquerMajSiPrete === "function") appliquerMajSiPrete();
     if (window.matchMedia("(pointer:fine)").matches) $("chambre").focus();   // ordinateur : on enchaîne au clavier
     else $("chambre").scrollIntoView({ block: "center" });                   // téléphone : pas de clavier imposé
   }
@@ -1538,13 +1756,17 @@
   function groupePack(c) { var s = ["mini", "maxi", "mega"].filter(function (k) { return (c.q[k] || 0) > 0; }); return s.length === 1 ? s[0] : s.length ? "plusieurs" : "unite"; }
   function carteListe(c) {   // V6.11 : carte d'une commande à livrer (montant + paiement bien visibles, options en boutons)
     var cc = compte(c.q), avecPack = (c.q.mini || c.q.maxi || c.q.mega) > 0, m = montantCommande(c);
+    var nbModifs = Array.isArray(c.versions) ? c.versions.length : 0;
+    var badges = el("div", { class: "badges-cmd" });
+    if (cuisinePrete(c.id)) badges.append(el("span", { class: "prete-badge", text: "Prête en cuisine" }));
+    if (nbModifs) badges.append(el("button", { type: "button", class: "modif-badge", "data-act": "histo", "data-id": c.id, text: "Modifiée (" + nbModifs + ")" }));
     return el("div", { class: "ligne v3" + (c.emb ? " emballee" : "") },
       el("div", { class: "l-tete" },
         el("div", { class: "l-lieu" }, "Rés. " + c.res, el("span", { class: "l-sep", text: "·" }), "Ch. " + c.chambre),
         el("span", { class: "heure", text: heureDe(c.t) })),
       el("div", { class: "l-compo" }, el("b", { text: libelle(c.q) }), " · " + (avecPack ? composition(cc) + " · " : "") + plur(cc.total, "crêpe", "crêpes")),
       c.tel ? el("div", { class: "l-tel", text: "Tél. " + joliTel(c.tel) }) : null,
-      cuisinePrete(c.id) ? el("span", { class: "prete-badge", text: "Prête en cuisine" }) : null,
+      badges.childNodes.length ? badges : null,
       el("div", { class: "l-paie" + (c.paye ? "" : " du") },
         el("div", { class: "montant" }, el("b", { text: prixF(m.total) }),
           el("small", { text: c.paye ? "payé" + (c.tp ? " à " + heureDe(c.tp) : "") : "à encaisser" + (m.livraison ? " · livraison " + prixF(m.livraison) + " comprise" : m.offerte ? " · livraison offerte" : "") })),
@@ -1624,13 +1846,105 @@
     zl.hidden = !ui.livreesOuvert || !fait.length;
     $("btnLivrees").hidden = !fait.length;
     fait.forEach(function (c) {
+      var nbMod = Array.isArray(c.versions) ? c.versions.length : 0;
       zl.append(el("div", { class: "ligne-livree" },
-        el("div", null, el("b", { text: SITES[c.site].nom + " · " + c.res + " · ch. " + c.chambre }), " — " + libelle(c.q), el("small", { text: "livrée à " + heureDe(c.tl || c.maj) })),
+        el("div", null, el("b", { text: SITES[c.site].nom + " · " + c.res + " · ch. " + c.chambre }), " — " + libelle(c.q),
+          nbMod ? el("span", { class: "ch-statut", style: "margin-left:6px", text: "Modifiée (" + nbMod + ")" }) : null,
+          el("small", { text: "livrée à " + heureDe(c.tl || c.maj) })),
         el("div", { class: "rang-livree" },
           c.paye ? null : el("span", { class: "montant-livree", text: prixF(montantCommande(c).total) }),
           el("button", { type: "button", class: "pay" + (c.paye ? "" : " du"), "data-act": "payer", "data-id": c.id, "aria-pressed": String(!!c.paye), "aria-label": "Paiement : " + lieu(c), text: c.paye ? "Payé" : "Non payé" }),
           el("button", { type: "button", "data-act": "ecrire", "data-id": c.id, "aria-label": "Écrire au client : " + lieu(c), text: "Message" }),
+          nbMod ? el("button", { type: "button", "data-act": "histo", "data-id": c.id, text: "Historique" }) : null,
           el("button", { type: "button", "data-act": "remettre", "data-id": c.id, "aria-label": "Remettre en attente : " + lieu(c), text: "Remettre en attente" }))));
+    });
+    rendreSectionsHistorique();
+  }
+  function blocDiffVersion(v) {
+    var dJour = v.jourAction && v.jourAction !== etat.jourVu ? " (" + frDate(v.jourAction) + ")" : "";
+    var bloc = el("div", { class: "diff-bloc" },
+      el("small", { text: "Version " + v.num + " · modifiée à " + heureDe(v.t) + dJour }));
+    bloc.append(
+      el("div", { class: "diff-ligne diff-avant", text: "Avant : " + lieuSnap(v.avant) + " · " + v.avant.libelle + " · " + prixFCFA(v.avant.total) }),
+      el("div", { class: "diff-ligne diff-apres", text: "Après : " + lieuSnap(v.apres) + " · " + v.apres.libelle + " · " + prixFCFA(v.apres.total) }));
+    (v.diffs || []).forEach(function (d) { bloc.append(el("div", { class: "diff-ligne", text: "• " + d })); });
+    return bloc;
+  }
+  function rendreSectionsHistorique() {
+    var dj = jourStruct(etat, etat.jourVu);
+    // C. Commandes modifiées (actives, livrées ou supprimées ayant au moins 1 version antérieure)
+    var modifiees = [];
+    dj.commandes.forEach(function (c) { if (Array.isArray(c.versions) && c.versions.length) modifiees.push({ c: c, statut: c.livre ? "livree" : "en_cours" }); });
+    dj.supprimees.forEach(function (c) { if (Array.isArray(c.versions) && c.versions.length) modifiees.push({ c: c, statut: "supprimee" }); });
+    modifiees.sort(function (a, b) {
+      var ta = a.c.versions[a.c.versions.length - 1].t || 0, tb = b.c.versions[b.c.versions.length - 1].t || 0;
+      return tb - ta;
+    });
+    $("texteModifiees").textContent = "Commandes modifiées (" + modifiees.length + ")";
+    $("btnModifiees").hidden = !modifiees.length;
+    $("btnModifiees").setAttribute("aria-expanded", String(ui.modifieesOuvert));
+    $("flecheModifiees").textContent = ui.modifieesOuvert ? "Masquer" : "Afficher";
+    var zm = $("listeModifiees"); zm.replaceChildren();
+    zm.hidden = !ui.modifieesOuvert || !modifiees.length;
+    modifiees.forEach(function (item) {
+      var c = item.c, dern = c.versions[c.versions.length - 1];
+      zm.append(el("div", { class: "carte-histo" },
+        el("div", { class: "ch-tete" },
+          el("b", { text: lieu(c) + " — " + libelle(c.q) }),
+          el("span", { class: "ch-statut " + item.statut, text: LIB_STATUT[item.statut] })),
+        el("div", { class: "ch-meta", text: plur(c.versions.length, "modification", "modifications") + " · créée à " + heureDe(c.t) + " · actuelle : " + prixFCFA(montantCommande(c).total) }),
+        blocDiffVersion(dern),
+        el("div", { class: "histo-actions" },
+          el("button", { type: "button", class: "sec fort", "data-histo-cmd": c.id, text: c.versions.length > 1 ? "Voir les " + c.versions.length + " versions" : "Voir l’historique complet" }))));
+    });
+
+    // D. Commandes supprimées (suppression logique + restauration)
+    var supps = dj.supprimees.slice().sort(function (a, b) { return (b.supprimeeLe || b.maj || 0) - (a.supprimeeLe || a.maj || 0); });
+    $("texteSupprimees").textContent = "Commandes supprimées (" + supps.length + ")";
+    $("btnSupprimees").hidden = !supps.length;
+    $("btnSupprimees").setAttribute("aria-expanded", String(ui.supprimeesOuvert));
+    $("flecheSupprimees").textContent = ui.supprimeesOuvert ? "Masquer" : "Afficher";
+    var zs = $("listeSupprimees"); zs.replaceChildren();
+    zs.hidden = !ui.supprimeesOuvert || !supps.length;
+    supps.forEach(function (c) {
+      var cc = compte(c.q), mt = montantCommande(c, [c]), nbV = Array.isArray(c.versions) ? c.versions.length : 0;
+      var dateSup = c.supprimeeLe ? (soireeDe(c.supprimeeLe) !== etat.jourVu ? frDate(ymd(new Date(c.supprimeeLe))) + " à " : "à ") + heureDe(c.supprimeeLe) : "";
+      zs.append(el("div", { class: "carte-histo", "data-suppr-id": c.id },
+        el("div", { class: "ch-tete" },
+          el("b", { text: lieu(c) + " — " + libelle(c.q) }),
+          el("span", { class: "ch-statut supprimee", text: "Supprimée" })),
+        el("div", { class: "ch-meta", text: composition(cc) + " · " + prixFCFA(mt.total) + (c.paye ? " · Payé" : " · Non payé") + (c.tel ? " · Tél. " + joliTel(c.tel) : "") }),
+        el("div", { class: "ch-meta", text: "Supprimée " + dateSup + (c.statutAvantSuppression === "livree" ? " (était livrée)" : " (était en cours)") + (nbV ? " · " + plur(nbV, "version antérieure", "versions antérieures") : "") }),
+        el("div", { class: "histo-actions" },
+          el("button", { type: "button", class: "restaurer", "data-restaurer-id": c.id, text: "Restaurer" }),
+          el("button", { type: "button", class: "sec", "data-histo-cmd": c.id, text: "Historique" }),
+          el("button", { type: "button", class: "suppr-def", "data-suppr-def-id": c.id, text: "Supprimer définitivement" }))));
+    });
+
+    // E. Journal des activités de la journée
+    var evts = dj.journal.slice().sort(function (a, b) { return b.t - a.t; });
+    $("texteJournal").textContent = "Journal des activités (" + evts.length + ")";
+    $("btnJournal").hidden = !evts.length;
+    $("btnJournal").setAttribute("aria-expanded", String(ui.journalOuvert));
+    $("flecheJournal").textContent = ui.journalOuvert ? "Masquer" : "Afficher";
+    var zj = $("listeJournal"); zj.replaceChildren();
+    zj.hidden = !ui.journalOuvert || !evts.length;
+    evts.forEach(function (ev) {
+      var dateNote = ev.jourAction && ev.jourAction !== etat.jourVu ? "le " + frDate(ev.jourAction) + " à " + heureDe(ev.t) : heureDe(ev.t);
+      var cmdNote = ev.jourCommande && ev.jourCommande !== etat.jourVu ? " (commande du " + frDate(ev.jourCommande) + ")" : "";
+      var ligne = el("div", { class: "evt-ligne" },
+        el("div", { class: "evt-tete" },
+          el("span", { class: "evt-heure", text: dateNote }),
+          el("span", { class: "evt-tag " + ev.type, text: LIB_EVT[ev.type] || ev.type }),
+          el("small", { style: "color:var(--doux)", text: (ev.auteur || "Équipe") + cmdNote }),
+          ev.cmdId ? el("button", { type: "button", class: "lien", style: "margin-left:auto;min-height:28px", "data-histo-cmd": ev.cmdId, text: "Détail" }) : null),
+        ev.resume ? el("div", { class: "evt-resume", text: ev.resume }) : null);
+      if (ev.details && ev.details.length) {
+        var det = el("div", { class: "evt-details" });
+        ev.details.forEach(function (d) { det.append(el("div", { text: d })); });
+        ligne.append(det);
+      }
+      zj.append(ligne);
     });
   }
   function joursEnRetard() {   // jours passés qui ont encore des commandes non livrées
@@ -1760,48 +2074,201 @@
     if (etat.histo.length) zj.append(el("p", { class: "aide", text: "Soirées de la version 1 (résumés sans détail) : " + etat.histo.map(function (h) { return frDate(h.date) + " : " + h.commandes + " commandes"; }).join(" · ") + "." }));
   }
   $("tousJours").addEventListener("click", function (e) { var b = e.target.closest("button[data-jour]"); if (b && !b.disabled) changerJour(b.dataset.jour); });
-  function texteBilan() {   // mis en forme pour WhatsApp : *gras*
+  function texteBilan() {   // mis en forme pour WhatsApp : *gras* + emojis
     var b = bilanDe(etat.commandes), l = [];
-    l.push("*L’ATELIER DES CRÊPES* — bilan du *" + nomJour(etat.jourVu) + "*");
-    l.push("*" + plur(b.commandes, "commande", "commandes") + "* (" + plur(b.livrees, "livrée", "livrées") + ", " + b.aLivrer + " à livrer)");
-    l.push("*Crêpes : " + b.crepes + "* (" + b.nature + " Nature + " + b.nutella + " Nutella)");
-    l.push("MINI : " + b.packs.mini + " · MAXI : " + b.packs.maxi + " · MÉGA : " + b.packs.mega);
-    l.push("Nature à l’unité : " + b.unites.nature + " · Nutella à l’unité : " + b.unites.nutella);
-    l.push("Centre : " + plur(b.centre, "commande", "commandes") + " · Sud : " + plur(b.sud, "commande", "commandes"));
-    l.push("*Ventes estimées : " + fcfa(b.caEstime) + "* (sans la livraison)");
-    l.push("Paiements : " + plur(b.payees, "payée", "payées") + " (" + fcfa(b.caPaye) + ") · " + plur(b.dues, "livrée non payée", "livrées non payées") + " (" + fcfa(b.caDu) + ")" +
-      (b.nonLivreesNonPayees ? " · " + plur(b.nonLivreesNonPayees, "pas encore livrée", "pas encore livrées") + " (" + fcfa(b.caAttente) + ")" : ""));
-    if (b.premiere) l.push("Première commande à " + heureDe(b.premiere) + " · dernière à " + heureDe(b.derniere) + (b.delaiMoyen != null ? " · livraison en moyenne " + b.delaiMoyen + " min" : ""));
+    l.push("🧾 *L’ATELIER DES CRÊPES* — bilan du *" + nomJour(etat.jourVu) + "*");
+    l.push("📦 *" + plur(b.commandes, "commande", "commandes") + "* (" + plur(b.livrees, "livrée", "livrées") + ", " + b.aLivrer + " à livrer)");
+    l.push("🥞 *Crêpes : " + b.crepes + "* (" + b.nature + " Nature + " + b.nutella + " 🍫 Nutella)");
+    l.push("📦 MINI : " + b.packs.mini + " · MAXI : " + b.packs.maxi + " · MÉGA : " + b.packs.mega);
+    l.push("🥞 À l’unité : Nature " + b.unites.nature + " · 🍫 Nutella " + b.unites.nutella);
+    l.push("🛵 Centre : " + plur(b.centre, "commande", "commandes") + " · Sud : " + plur(b.sud, "commande", "commandes"));
+    l.push("💰 *Ventes estimées : " + prixFCFA(b.caEstime) + "* (sans la livraison)");
+    l.push("💳 Paiements : " + plur(b.payees, "payée", "payées") + " (*" + prixFCFA(b.caPaye) + "*) · " + plur(b.dues, "livrée non payée", "livrées non payées") + " (*" + prixFCFA(b.caDu) + "*)" +
+      (b.nonLivreesNonPayees ? " · " + plur(b.nonLivreesNonPayees, "pas encore livrée", "pas encore livrées") + " (*" + prixFCFA(b.caAttente) + "*)" : ""));
+    if (b.premiere) l.push("⏱️ Première commande à " + heureDe(b.premiere) + " · dernière à " + heureDe(b.derniere) + (b.delaiMoyen != null ? " · livraison en moyenne " + b.delaiMoyen + " min" : ""));
     return l.join("\n");
   }
   function rendre() { rendreEntete(); rendreListe(); rendreBilan(); majForm(); majZoneRestaure(); if (typeof objCui !== "undefined" && objCui) rendreObjectifs(); }
 
-  /* ---------- Actions sur la liste ---------- */
+  /* ---------- Actions sur la liste & suppression logique (V7.0) ---------- */
   $("liste").addEventListener("click", actionListe);
   $("listeLivrees").addEventListener("click", actionListe);
   function trouver(id) { return etat.commandes.find(function (c) { return c.id === id; }); }
+  var idSupprEnCours = null, idSupprDefEnCours = null;
+  function ouvrirConfirmSuppr(c) {
+    idSupprEnCours = c.id;
+    var mt = montantCommande(c);
+    $("resumeSuppr").replaceChildren(
+      el("b", { text: lieu(c) }),
+      el("div", { text: libelle(c.q) + " · " + prixFCFA(mt.total) + (c.paye ? " (Payé)" : " (Non payé)") }),
+      el("small", { style: "color:var(--doux)", text: c.livre ? "Statut actuel : Livrée" : "Statut actuel : En cours" }));
+    $("voileSuppr").hidden = false; document.body.classList.add("feuille-ouverte");
+    $("btnAnnulerSuppr").focus();
+  }
+  function fermerConfirmSuppr() {
+    $("voileSuppr").hidden = true; idSupprEnCours = null;
+    if ($("voileEcrire").hidden && $("voileHistoCmd").hidden && $("voileSupprDef").hidden) document.body.classList.remove("feuille-ouverte");
+  }
+  function supprimerCommandeLogique(id) {
+    var jour = etat.jourVu, dj = jourStruct(etat, jour), idx = dj.commandes.findIndex(function (x) { return x.id === id; });
+    if (idx < 0) return;
+    var c = dj.commandes[idx], maintenant = Date.now(), av = snapshotCommande(c);
+    dj.commandes.splice(idx, 1);
+    c.supprimee = true; c.supprimeeLe = maintenant; c.supprimeeJour = soireeDe(maintenant);
+    c.statutAvantSuppression = c.livre ? "livree" : "en_cours"; c.maj = maintenant;
+    dj.supprimees.unshift(c);
+    enregistrerEvenement(jour, "suppression", c, av, null, ["Déplacée dans « Commandes supprimées » (" + av.libelle + " · " + prixFCFA(av.total) + ", était " + (c.livre ? "livrée" : "en cours") + ")"]);
+    noterChangement(); rendre(); vibrer(20);
+    toast("Déplacée dans Supprimées : " + lieu(c), function () { restaurerCommande(id, jour, true); }, true);
+  }
+  function restaurerCommande(id, jourCible, depuisAnnuler) {
+    var jour = jourCible || etat.jourVu, dj = jourStruct(etat, jour), idx = dj.supprimees.findIndex(function (x) { return x.id === id; });
+    if (idx < 0) return;
+    var c = dj.supprimees.splice(idx, 1)[0], maintenant = Date.now();
+    c.supprimee = false; c.restaureeLe = maintenant; c.maj = maintenant;
+    if (!dj.commandes.some(function (x) { return x.id === c.id; })) dj.commandes.push(c);
+    var ap = snapshotCommande(c, dj.commandes);
+    enregistrerEvenement(jour, "restauration", c, null, ap, ["Commande restaurée (" + ap.libelle + " · " + prixFCFA(ap.total) + " → " + (c.livre ? "Livrées" : "En cours") + ")" + (depuisAnnuler ? " via Annuler" : "")]);
+    etat.jourVu = jour;
+    noterChangement(); rendre(); vibrer(20);
+    toast("Commande restaurée : " + lieu(c), null, true);
+  }
+  function ouvrirConfirmSupprDef(id) {
+    var c = supprimeesDu(etat.jourVu).find(function (x) { return x.id === id; }); if (!c) return;
+    idSupprDefEnCours = id;
+    var mt = montantCommande(c, [c]);
+    $("resumeSupprDef").replaceChildren(
+      el("b", { text: lieu(c) }),
+      el("div", { text: libelle(c.q) + " · " + prixFCFA(mt.total) }),
+      el("small", { style: "color:var(--doux)", text: "Supprimée le " + frDate(ymd(new Date(c.supprimeeLe || c.maj))) + " à " + heureDe(c.supprimeeLe || c.maj) }));
+    $("voileSupprDef").hidden = false; document.body.classList.add("feuille-ouverte");
+    $("btnAnnulerSupprDef").focus();
+  }
+  function fermerConfirmSupprDef() {
+    $("voileSupprDef").hidden = true; idSupprDefEnCours = null;
+    if ($("voileEcrire").hidden && $("voileHistoCmd").hidden && $("voileSuppr").hidden) document.body.classList.remove("feuille-ouverte");
+  }
+  function supprimerDefinitivement(id) {
+    var jour = etat.jourVu, dj = jourStruct(etat, jour), idx = dj.supprimees.findIndex(function (x) { return x.id === id; });
+    if (idx < 0) return;
+    var c = dj.supprimees.splice(idx, 1)[0], av = snapshotCommande(c, [c]);
+    enregistrerEvenement(jour, "suppression_definitive", c, av, null, ["Supprimée définitivement : " + av.libelle + " · " + prixFCFA(av.total)]);
+    noterChangement(); rendre();
+    toast("Commande supprimée définitivement : " + lieu(c), null, true);
+  }
+  function ouvrirHistoCommande(cmdId) {
+    var trouve = trouverPartout(cmdId, etat.jourVu), evts = evenementsDeCommande(cmdId);
+    var c = trouve ? trouve.cmd : null;
+    $("titreHistoCmd").textContent = "Historique de la commande";
+    if (c) {
+      var mt = montantCommande(c, trouve.statut === "supprimee" ? [c] : etat.commandes);
+      $("resumeHistoCmd").textContent = lieu(c) + " — " + libelle(c.q) + " · " + prixFCFA(mt.total) + " (" + LIB_STATUT[trouve.statut] + ")";
+    } else {
+      $("resumeHistoCmd").textContent = evts.length && evts[0].resume ? evts[0].resume + " (supprimée définitivement)" : "Commande #" + cmdId;
+    }
+    var corps = $("corpsHistoCmd"); corps.replaceChildren();
+    if (c) {
+      corps.append(el("p", { class: "aide", style: "margin:0 0 10px", text: "Créée le " + frDate(ymd(new Date(c.t))) + " à " + heureDe(c.t) + " · Journée opérationnelle : " + nomJour(c.jourOp || etat.jourVu) }));
+      if (Array.isArray(c.versions) && c.versions.length) {
+        corps.append(el("h3", { class: "st", style: "margin-top:8px", text: "Versions avant / après (" + c.versions.length + ")" }));
+        c.versions.slice().reverse().forEach(function (v) { corps.append(blocDiffVersion(v)); });
+      }
+    }
+    corps.append(el("h3", { class: "st", text: "Chronologie des actions (" + evts.length + ")" }));
+    if (!evts.length) corps.append(el("p", { class: "aide", text: "Aucun événement enregistré pour cette commande." }));
+    else {
+      var box = el("div", { class: "liste-section" });
+      evts.forEach(function (ev) {
+        var ligne = el("div", { class: "evt-ligne" },
+          el("div", { class: "evt-tete" },
+            el("span", { class: "evt-heure", text: frDate(ev.jourAction || ymd(new Date(ev.t))) + " · " + heureDe(ev.t) }),
+            el("span", { class: "evt-tag " + ev.type, text: LIB_EVT[ev.type] || ev.type }),
+            el("small", { style: "color:var(--doux)", text: ev.auteur || "Équipe" })));
+        if (ev.details && ev.details.length) {
+          var det = el("div", { class: "evt-details" });
+          ev.details.forEach(function (d) { det.append(el("div", { text: d })); });
+          ligne.append(det);
+        }
+        box.append(ligne);
+      });
+      corps.append(box);
+    }
+    $("voileHistoCmd").hidden = false; document.body.classList.add("feuille-ouverte");
+    $("btnOkHistoCmd").focus();
+  }
+  function fermerHistoCommande() {
+    $("voileHistoCmd").hidden = true;
+    if ($("voileEcrire").hidden && $("voileSuppr").hidden && $("voileSupprDef").hidden) document.body.classList.remove("feuille-ouverte");
+  }
+  $("btnAnnulerSuppr").addEventListener("click", fermerConfirmSuppr);
+  $("btnFermerSuppr").addEventListener("click", fermerConfirmSuppr);
+  $("voileSuppr").addEventListener("click", function (e) { if (e.target === $("voileSuppr")) fermerConfirmSuppr(); });
+  $("btnConfirmerSuppr").addEventListener("click", function () { var id = idSupprEnCours; fermerConfirmSuppr(); if (id) supprimerCommandeLogique(id); });
+  $("btnAnnulerSupprDef").addEventListener("click", fermerConfirmSupprDef);
+  $("btnFermerSupprDef").addEventListener("click", fermerConfirmSupprDef);
+  $("voileSupprDef").addEventListener("click", function (e) { if (e.target === $("voileSupprDef")) fermerConfirmSupprDef(); });
+  $("btnConfirmerSupprDef").addEventListener("click", function () { var id = idSupprDefEnCours; fermerConfirmSupprDef(); if (id) supprimerDefinitivement(id); });
+  $("btnFermerHistoCmd").addEventListener("click", fermerHistoCommande);
+  $("btnOkHistoCmd").addEventListener("click", fermerHistoCommande);
+  $("voileHistoCmd").addEventListener("click", function (e) { if (e.target === $("voileHistoCmd")) fermerHistoCommande(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (!$("voileSuppr").hidden) fermerConfirmSuppr();
+    else if (!$("voileSupprDef").hidden) fermerConfirmSupprDef();
+    else if (!$("voileHistoCmd").hidden) fermerHistoCommande();
+  });
   function actionListe(e) {
     var b = e.target.closest("button[data-act]"); if (!b) return;
-    var act = b.dataset.act, id = b.dataset.id, c = id ? trouver(id) : null, maintenant = Date.now();
+    var act = b.dataset.act, id = b.dataset.id, c = id ? trouver(id) : null, maintenant = Date.now(), jour = etat.jourVu;
     if (act === "livrer" || act === "groupe") vibrer(30);
-    if (act === "livrer" && c) muter("Livrée : " + lieu(c), function () { c.livre = true; c.tl = maintenant; c.maj = maintenant; });
-    else if (act === "remettre" && c) muter("Remise en attente : " + lieu(c), function () { c.livre = false; c.tl = null; c.maj = maintenant; });
-    else if (act === "supprimer" && c) muter("Supprimée : " + lieu(c), function () { etat.commandes = etat.commandes.filter(function (x) { return x.id !== id; }); });
+    if (act === "livrer" && c) muter("Livrée : " + lieu(c), function () {
+      var av = snapshotCommande(c); c.livre = true; c.tl = maintenant; c.maj = maintenant;
+      enregistrerEvenement(jour, "livraison", c, av, snapshotCommande(c), ["Statut : En cours → Livrée"]);
+    });
+    else if (act === "remettre" && c) muter("Remise en attente : " + lieu(c), function () {
+      var av = snapshotCommande(c); c.livre = false; c.tl = null; c.maj = maintenant;
+      enregistrerEvenement(jour, "remise_en_attente", c, av, snapshotCommande(c), ["Statut : Livrée → En cours"]);
+    });
+    else if (act === "supprimer" && c) { ouvrirConfirmSuppr(c); return; }
+    else if (act === "histo" && c) { ouvrirHistoCommande(c.id); return; }
     else if (act === "groupe") {
       var membres = etat.commandes.filter(function (x) { return !x.livre && x.site === b.dataset.site && x.res === b.dataset.res; });
-      muter("Résidence " + b.dataset.res + " : " + plur(membres.length, "commande livrée", "commandes livrées"), function () { membres.forEach(function (x) { x.livre = true; x.tl = maintenant; x.maj = maintenant; }); });
+      muter("Résidence " + b.dataset.res + " : " + plur(membres.length, "commande livrée", "commandes livrées"), function () {
+        membres.forEach(function (x) {
+          var av = snapshotCommande(x); x.livre = true; x.tl = maintenant; x.maj = maintenant;
+          enregistrerEvenement(jour, "livraison", x, av, snapshotCommande(x), ["Statut : En cours → Livrée (tournée résidence " + b.dataset.res + ")"]);
+        });
+      });
     }
-    else if (act === "payer" && c) muter(c.paye ? "Marquée non payée : " + lieu(c) : "Payée : " + lieu(c), function () { c.paye = !c.paye; c.tp = c.paye ? maintenant : null; c.maj = maintenant; });
-    else if (act === "emballer" && c) { c.emb = !c.emb; c.te = c.emb ? maintenant : null; c.maj = maintenant; vibrer(c.emb ? 25 : 10); sauver(); rendre(); noterChangement(); }
+    else if (act === "payer" && c) muter(c.paye ? "Marquée non payée : " + lieu(c) : "Payée : " + lieu(c), function () {
+      var av = snapshotCommande(c); c.paye = !c.paye; c.tp = c.paye ? maintenant : null; c.maj = maintenant;
+      enregistrerEvenement(jour, "paiement", c, av, snapshotCommande(c), ["Paiement : " + (av.paye ? "Payé → Non payé" : "Non payé → Payé")]);
+    });
+    else if (act === "emballer" && c) {
+      var avE = snapshotCommande(c); c.emb = !c.emb; c.te = c.emb ? maintenant : null; c.maj = maintenant; vibrer(c.emb ? 25 : 10);
+      enregistrerEvenement(jour, "emballage", c, avE, snapshotCommande(c), [c.emb ? "Commande marquée emballée" : "Emballage annulé"]);
+      sauver(); rendre(); noterChangement();
+    }
     else if (act === "ecrire" && c) { ouvrirEcrire(c.id); }
     else if (act === "modifier" && c) {
       edition = c.id; etat.saisie.site = c.site; etat.saisie.res = c.res; $("chambre").value = c.chambre; $("telClient").value = c.tel ? joliTel(c.tel) : ""; $("dejaPaye").checked = !!c.paye;
       PACKS.forEach(function (p) { saisieQ[p.id] = c.q[p.id] || 0; });
       choisirVue("saisir"); majForm(); window.scrollTo({ top: 0 }); $("chambre").focus();
     }
-    if (act === "livrer" || act === "groupe" || act === "payer") noterChangement();
+    if (act === "livrer" || act === "groupe" || act === "payer" || act === "remettre") noterChangement();
   }
-  $("btnAnnulerEdition").addEventListener("click", function () { viderSaisie(); majForm(); });
+  $("btnModifiees").addEventListener("click", function () { ui.modifieesOuvert = !ui.modifieesOuvert; sauverUi(); rendreSectionsHistorique(); });
+  $("btnSupprimees").addEventListener("click", function () { ui.supprimeesOuvert = !ui.supprimeesOuvert; sauverUi(); rendreSectionsHistorique(); });
+  $("btnJournal").addEventListener("click", function () { ui.journalOuvert = !ui.journalOuvert; sauverUi(); rendreSectionsHistorique(); });
+  function deleguerHisto(e) {
+    var r = e.target.closest("button[data-restaurer-id]"); if (r) { restaurerCommande(r.dataset.restaurerId, etat.jourVu, false); return; }
+    var d = e.target.closest("button[data-suppr-def-id]"); if (d) { ouvrirConfirmSupprDef(d.dataset.supprDefId); return; }
+    var h = e.target.closest("button[data-histo-cmd]"); if (h) { ouvrirHistoCommande(h.dataset.histoCmd); return; }
+  }
+  $("listeModifiees").addEventListener("click", deleguerHisto);
+  $("listeSupprimees").addEventListener("click", deleguerHisto);
+  $("listeJournal").addEventListener("click", deleguerHisto);
+  $("btnAnnulerEdition").addEventListener("click", function () { viderSaisie(); majForm(); if (typeof appliquerMajSiPrete === "function") appliquerMajSiPrete(); });
   $("filtres").addEventListener("click", function (e) { var b = e.target.closest("button[data-f]"); if (!b) return; ui.filtre = b.dataset.f; sauverUi(); rendreListe(); });
   $("btnLivrees").addEventListener("click", function () { ui.livreesOuvert = !ui.livreesOuvert; sauverUi(); rendreListe(); });
   $("classementListe").addEventListener("click", function (e) { var b = e.target.closest("button[data-classe]"); if (!b) return; ui.classe = b.dataset.classe; sauverUi(); rendreListe(); });
@@ -1838,13 +2305,13 @@
   });
 
   /* ---------- Outils : texte, partage, code, clôture ---------- */
-  function texteListe() {   // mis en forme pour WhatsApp : *gras*
+  function texteListe() {   // mis en forme pour WhatsApp : *gras* + emojis
     var att = enAttente(), s = somme(att), lignes = [];
-    lignes.push("*L’ATELIER DES CRÊPES* — commandes du " + frDate(etat.soiree));
-    lignes.push("*" + plur(att.length, "commande à livrer", "commandes à livrer") + "* · à préparer : *" + s.nature + " Nature + " + s.nutella + " Nutella*");
+    lignes.push("🥞 *L’ATELIER DES CRÊPES* — commandes du " + frDate(etat.soiree));
+    lignes.push("📦 *" + plur(att.length, "commande à livrer", "commandes à livrer") + "* · à préparer : *" + s.nature + " Nature + " + s.nutella + " 🍫 Nutella*");
     ORDRE_SITES.forEach(function (site) {
       var duSite = att.filter(function (c) { return c.site === site; }); if (!duSite.length) return;
-      lignes.push("", "*" + SITES[site].nom.toUpperCase() + " — dès " + SITES[site].heure + "* (" + plur(duSite.length, "commande", "commandes") + ")");
+      lignes.push("", "🛵 *" + SITES[site].nom.toUpperCase() + " — dès " + SITES[site].heure + "* (" + plur(duSite.length, "commande", "commandes") + ")");
       var resActuelle = null;
       duSite.forEach(function (c) {
         if (c.res !== resActuelle) { resActuelle = c.res; lignes.push("", "*Résidence " + c.res + "*"); }
@@ -1896,7 +2363,13 @@
     var q = {}, total = 0; PACKS.forEach(function (p) { var n = Math.max(0, Math.min(99, parseInt(c.q && c.q[p.id], 10) || 0)); q[p.id] = n; total += n; });
     if (!total) return null;
     var t = Number(c.t) || Date.now();
-    return { id: c.id, site: c.site, res: String(c.res), chambre: ch, q: q, tel: normaliserTel(c.tel).tel || "", paye: !!c.paye, tp: c.paye ? (Number(c.tp) || Number(c.maj) || t) : null, t: t, maj: Number(c.maj) || t, livre: !!c.livre, tl: c.livre ? (Number(c.tl) || Number(c.maj) || t) : null, emb: !!c.emb, te: c.emb ? (Number(c.te) || Number(c.maj) || t) : null };
+    var r = { id: c.id, site: c.site, res: String(c.res), chambre: ch, q: q, tel: normaliserTel(c.tel).tel || "", paye: !!c.paye, tp: c.paye ? (Number(c.tp) || Number(c.maj) || t) : null, t: t, maj: Number(c.maj) || t, livre: !!c.livre, tl: c.livre ? (Number(c.tl) || Number(c.maj) || t) : null, emb: !!c.emb, te: c.emb ? (Number(c.te) || Number(c.maj) || t) : null };
+    if (c.creeJour) r.creeJour = String(c.creeJour);
+    if (c.jourOp) r.jourOp = String(c.jourOp);
+    if (Array.isArray(c.versions) && c.versions.length) r.versions = c.versions.slice(-50);
+    if (c.supprimee) { r.supprimee = true; r.supprimeeLe = Number(c.supprimeeLe) || r.maj; r.supprimeeJour = c.supprimeeJour || soireeDe(r.supprimeeLe); r.statutAvantSuppression = c.statutAvantSuppression || (r.livre ? "livree" : "en_cours"); }
+    if (c.restaureeLe) r.restaureeLe = Number(c.restaureeLe);
+    return r;
   }
   function retourCode(message, type) { retourEn("retourCode", message, type); }
   function retourFichier(message, type) { retourEn("retourFichier", message, type); }
@@ -1925,8 +2398,9 @@
   function suiviEcrire(j, v) { if (!etat.sauvegarde.jours) etat.sauvegarde.jours = {}; etat.sauvegarde.jours[j] = v; }
   function noterChangement() { var s = suiviLire(etat.jourVu); suiviEcrire(etat.jourVu, { dernier: s.dernier, depuis: s.depuis + 1 }); sauver(); }
   function instantane(tout) {
-    var o = { application: "ATELIER-COMMANDES", version: 3, exporteLe: new Date().toISOString(), jour: etat.jourVu, commandes: etat.commandes.slice(), bilan: bilanDe(etat.commandes) };
-    var avecTel = (tout ? Object.keys(etat.jours).reduce(function (a, j) { return a.concat(etat.jours[j].commandes); }, []) : etat.commandes).filter(function (c) { return c.tel; }).length;
+    var dj = jourStruct(etat, etat.jourVu);
+    var o = { application: "ATELIER-COMMANDES", version: 3, exporteLe: new Date().toISOString(), jour: etat.jourVu, commandes: dj.commandes.slice(), supprimees: dj.supprimees.slice(), journal: dj.journal.slice(), bilan: bilanDe(dj.commandes) };
+    var avecTel = (tout ? Object.keys(etat.jours).reduce(function (a, j) { var d = jourStruct(etat, j); return a.concat(d.commandes, d.supprimees); }, []) : dj.commandes.concat(dj.supprimees)).filter(function (c) { return c.tel; }).length;
     if (avecTel) { o.confidentiel = true; o.avertissement = "Ce fichier contient des numéros de clients : ne pas le partager."; }
     if (tout) { o.jours = etat.jours; o.corbeille = etat.corbeille; o.histo = etat.histo; }
     return JSON.stringify(o, null, 1);
@@ -1973,13 +2447,24 @@
   });
 
   /* ---------- Restaurer / transférer : on ajoute et on met à jour, on n'efface jamais ---------- */
-  function fusionner(jour, liste) {
-    var cible = (etat.jours[jour] = etat.jours[jour] || { commandes: [] }).commandes, aj = 0, mj = 0, ig = 0;
-    liste.forEach(function (brut) {
+  function fusionner(jour, liste, supps, journ) {
+    var dj = jourStruct(etat, jour), cible = dj.commandes, aj = 0, mj = 0, ig = 0;
+    (liste || []).forEach(function (brut) {
       var c = validerCommande(brut); if (!c) { ig++; return; }
       var ex = cible.find(function (x) { return x.id === c.id; });
       if (!ex) { cible.push(c); aj++; } else if (c.maj > ex.maj) { Object.assign(ex, c); mj++; }
     });
+    (supps || []).forEach(function (brut) {
+      var c = validerCommande(brut); if (!c) return;
+      c.supprimee = true;
+      var ex = dj.supprimees.find(function (x) { return x.id === c.id; });
+      if (!ex && !cible.some(function (x) { return x.id === c.id; })) dj.supprimees.push(c);
+      else if (ex && c.maj > ex.maj) Object.assign(ex, c);
+    });
+    (journ || []).forEach(function (ev) {
+      if (ev && ev.id && !dj.journal.some(function (x) { return x.id === ev.id; })) dj.journal.push(ev);
+    });
+    if (dj.journal.length > 500) dj.journal = dj.journal.slice(-500);
     return { ajoutees: aj, majs: mj, ignorees: ig };
   }
   function importerTexte(txt, retour) {
@@ -1987,11 +2472,11 @@
     if (d < 0 || f < d) { retour("Aucune sauvegarde reconnue.", "erreur"); return; }
     var o; try { o = JSON.parse(txt.slice(d, f + 1)); } catch (e) { retour("Contenu illisible : il a peut-être été coupé. Recommence avec le fichier ou le code en entier.", "erreur"); return; }
     var lots = [], estJour = function (j) { return /^\d{4}-\d{2}-\d{2}$/.test(j || ""); };
-    if (o && o.jours && typeof o.jours === "object") Object.keys(o.jours).forEach(function (j) { if (estJour(j) && o.jours[j] && Array.isArray(o.jours[j].commandes)) lots.push([j, o.jours[j].commandes]); });
-    else if (o && Array.isArray(o.commandes)) lots.push([estJour(o.jour) ? o.jour : estJour(o.soiree) ? o.soiree : etat.jourVu, o.commandes]);
+    if (o && o.jours && typeof o.jours === "object") Object.keys(o.jours).forEach(function (j) { if (estJour(j) && o.jours[j] && Array.isArray(o.jours[j].commandes)) lots.push([j, o.jours[j].commandes, o.jours[j].supprimees, o.jours[j].journal]); });
+    else if (o && Array.isArray(o.commandes)) lots.push([estJour(o.jour) ? o.jour : estJour(o.soiree) ? o.soiree : etat.jourVu, o.commandes, o.supprimees, o.journal]);
     if (!lots.length) { retour("Ce contenu ne contient pas de commandes.", "erreur"); return; }
     var t = { ajoutees: 0, majs: 0, ignorees: 0 };
-    lots.forEach(function (l) { var r = fusionner(l[0], l[1]); t.ajoutees += r.ajoutees; t.majs += r.majs; t.ignorees += r.ignorees; });
+    lots.forEach(function (l) { var r = fusionner(l[0], l[1], l[2], l[3]); t.ajoutees += r.ajoutees; t.majs += r.majs; t.ignorees += r.ignorees; });
     if (lots.length === 1) etat.jourVu = lots[0][0];
     edition = null; sauver(); rendre();
     retour(plur(t.ajoutees, "commande ajoutée", "commandes ajoutées") + ", " + plur(t.majs, "mise à jour", "mises à jour") + (t.ignorees ? ", " + plur(t.ignorees, "ignorée (incomplète)", "ignorées (incomplètes)") : "") + ".", t.ignorees ? "erreur" : "ok");
@@ -2037,6 +2522,7 @@
     if (!liste.length) { fermerZero(); return; }
     var fichier = sauvegarderFichier(false, "avant-effacement");
     etat.corbeille.unshift({ jour: jour, commandes: liste, efface: Date.now() });
+    enregistrerEvenement(jour, "remise_a_zero", null, null, null, [plur(liste.length, "commande effacée", "commandes effacées") + " (sauvegarde 30 jours conservée)"]);
     etat.commandes = []; edition = null; viderSaisie();
     sauver(); rendre(); fermerZero();
     toast(plur(liste.length, "commande effacée", "commandes effacées") + (fichier ? ". Fichier de sauvegarde créé." : ". Fichier non créé : elles restent récupérables 30 jours."), function () { restaurerDerniere(); });
@@ -2061,22 +2547,74 @@
   setInterval(verifierJour, 30000);
   document.addEventListener("visibilitychange", function () { if (document.hidden) sauver(); else verifierJour(); });
 
-  /* ---------- Application installable (PWA) ---------- */
-  var invitation = null;
+  /* ---------- Application installable (PWA) & mise à jour automatique (V7.0) ---------- */
+  var invitation = null, majDispo = false, majVersionCible = "";
   var enAppli = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
   var enFichier = location.protocol === "file:" || location.protocol === "content:";
+  function saisieEnCours() {
+    if (edition) return true;
+    if (($("chambre").value || "").trim() || ($("telClient").value || "").trim()) return true;
+    return PACKS.some(function (p) { return (saisieQ[p.id] || 0) > 0; });
+  }
+  function modaleOuverte() {
+    return ["voileEcrire", "voileContact", "voileMsg", "voileSuppr", "voileSupprDef", "voileHistoCmd", "qrWave", "vueAffiche"].some(function (id) {
+      var e = $(id); return e && !e.hidden;
+    });
+  }
+  function envoiCritiqueEnCours() {
+    if (typeof cuisineEtat !== "undefined" && cuisineEtat && cuisineEtat.enCours) return true;
+    if (typeof ghEnCours !== "undefined" && ghEnCours && Object.keys(ghEnCours).length > 0) return true;
+    return false;
+  }
+  function peutRechargerSansPerte() {
+    return !saisieEnCours() && !modaleOuverte() && !envoiCritiqueEnCours();
+  }
+  function appliquerMajSiPrete() {
+    if (!majDispo || !/^https?:$/.test(location.protocol)) return false;
+    if (!peutRechargerSansPerte()) return false;
+    try {
+      var cle = "atelier_appli_maj_" + (majVersionCible || "v");
+      var d = +sessionStorage.getItem(cle) || 0;
+      if (Date.now() - d < 60000) return false;   // anti-boucle de rechargement
+      sessionStorage.setItem(cle, String(Date.now()));
+    } catch (e) { return false; }
+    sauver(); sauverBrouillon();
+    location.reload();
+    return true;
+  }
+  function signalerNouvelleVersion(vCible) {
+    majDispo = true;
+    if (vCible) majVersionCible = vCible;
+    $("alerteMaj").hidden = false;
+    appliquerMajSiPrete();
+  }
+  function verifierVersionAppli() {
+    if (!/^https?:$/.test(location.protocol)) return;
+    fetch("sw.js", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+      var v = /VERSION = "([^"]+)"/.exec(t || "");
+      if (v && v[1] !== VERSION_PAGE) signalerNouvelleVersion(v[1]);
+    }).catch(function () {});
+  }
+  if (/^https?:$/.test(location.protocol)) {
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) verifierVersionAppli(); });
+    window.addEventListener("online", verifierVersionAppli);
+    setTimeout(verifierVersionAppli, 1500);
+    setInterval(verifierVersionAppli, 10 * 60000);
+    $("btnMaj").addEventListener("click", function () { sauver(); sauverBrouillon(); location.reload(); });   // le brouillon du formulaire est gardé
+  }
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
     var avaitControleur = !!navigator.serviceWorker.controller;
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js").then(function (reg) {
-        document.addEventListener("visibilitychange", function () { if (!document.hidden) reg.update().catch(function () {}); });   // l'application ouverte longtemps cherche aussi les mises à jour
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (reg) {
+        reg.update().catch(function () {});
+        document.addEventListener("visibilitychange", function () { if (!document.hidden) reg.update().catch(function () {}); });
+        window.addEventListener("online", function () { reg.update().catch(function () {}); });
       }).catch(function () {});
     });
     navigator.serviceWorker.addEventListener("controllerchange", function () {
       if (!avaitControleur) { avaitControleur = true; return; }   // première installation : rien à proposer
-      $("alerteMaj").hidden = false;
+      signalerNouvelleVersion("sw");
     });
-    $("btnMaj").addEventListener("click", function () { location.reload(); });   // le brouillon du formulaire est gardé
   }
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); invitation = e; majAppli(); });
   window.addEventListener("appinstalled", function () { invitation = null; enAppli = true; majAppli(); toast("Application installée : ouvre-la depuis son icône sur l’écran d’accueil.", null, true); });
@@ -2199,6 +2737,13 @@
       cuisineEtat.etagPretes = r.etag || null; cuisineEtat.pretes = apres;
       var nouvelles = Object.keys(apres).filter(function (id) { return apres[id] && apres[id].prete && !(avant[id] && avant[id].prete); });
       var duJour = etat.jours[jour] ? etat.jours[jour].commandes : [];
+      if (nouvelles.length && cuisineEtat.pretesLues) {
+        nouvelles.forEach(function (id) {
+          var cmd = duJour.find(function (x) { return x.id === id; });
+          if (cmd) enregistrerEvenement(jour, "prete_cuisine", cmd, null, null, ["Marquée prête par la cuisine"], "Cuisine");
+        });
+        sauver();
+      }
       var c = duJour.find(function (x) { return x.id === nouvelles[0] && !x.livre; });
       if (c && cuisineEtat.pretesLues && !retablir && $("toast").hidden) {   // jamais par-dessus un bandeau « Annuler »
         toast("Prête en cuisine : " + SITES[c.site].nom + " · " + c.res + " · ch. " + c.chambre + (nouvelles.length > 1 ? " (+ " + (nouvelles.length - 1) + ")" : ""), null, true);
@@ -2304,8 +2849,13 @@
     return { articles: articles, plus: plus, base: base, livraison: livraison, offerteRegle: offerte, total: total, frais: wave - total, wave: wave };
   }
   function texteWave(montant) {
-    var affiche = String(montant).replace(/\B(?=(\d{3})+(?!\d))/g, ".");   // 1515 -> 1.515, comme le message de Wave
-    return "Veuillez Payer Atelier Des Crêpes " + affiche + "F avec Wave en cliquant sur ce lien " + WAVE_LIEN + montant + ". Ajoutez cet expéditeur à vos contacts pour rendre le lien cliquable.";
+    var affiche = String(montant).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    return "Coucou 🥞 Voici votre lien Wave pour régler votre commande chez *L’Atelier des Crêpes* :\n\n" +
+      "💳 Montant à régler : *" + affiche + " FCFA*\n" +
+      "🔗 *_Payer en un clic avec Wave :_*\n" +
+      WAVE_LIEN + montant + "\n\n" +
+      "Merci beaucoup pour votre confiance 🤎\n" +
+      "_(Astuce : ajoutez notre numéro à vos contacts si le lien n’est pas encore cliquable.)_";
   }
   function libelleWave(q) {
     return ARTICLES_WAVE.filter(function (p) { return q[p]; }).map(function (p) {
@@ -2447,12 +2997,12 @@
   function sauverSoireeGitHub(j, silencieux) {   // -> promesse
     if (!donneesBranchees()) { if (!silencieux) retourGh("Branche d’abord la sauvegarde GitHub (Outils, « Sauvegarde GitHub »).", "erreur"); return Promise.resolve(false); }
     if (ghEnCours[j]) return Promise.resolve(false);
-    var cmds = commandesDu(j);
-    if (!cmds.length) { if (!silencieux) retourGh("Aucune commande ce jour-là : rien à sauvegarder.", "erreur"); return Promise.resolve(false); }
+    var cmds = commandesDu(j), supps = supprimeesDu(j).slice(), journ = journalDu(j).slice();
+    if (!cmds.length && !supps.length && !journ.length) { if (!silencieux) retourGh("Aucune commande ce jour-là : rien à sauvegarder.", "erreur"); return Promise.resolve(false); }
     var fini = soireeTerminee(j), h = empreinteSoiree(j), b = bilanDe(cmds), cl = suiviLire(j).cloture || null;
     var texte = JSON.stringify({ application: "ATELIER-COMMANDES", type: "soiree", version: 4, jour: j,
       etat: fini ? "terminee" : "en_cours", clotureLe: cl ? new Date(cl).toISOString() : null, enregistreLe: new Date().toISOString(), source: "application",
-      confidentiel: cmds.some(function (c) { return c.tel; }), commandes: cmds, bilan: b, montants: montantsSoiree(cmds), objectif: objectifSoiree(j) }, null, 1);
+      confidentiel: cmds.concat(supps).some(function (c) { return c.tel; }), commandes: cmds, supprimees: supps, journal: journ, bilan: b, montants: montantsSoiree(cmds), objectif: objectifSoiree(j) }, null, 1);
     var avant = suiviGh(j) || {}; ghEnCours[j] = true;
     ecrireSuiviGh(j, { t: avant.t || 0, sha: avant.sha || null, commit: avant.commit || null, h: avant.h || null, attente: true }); sauver(); majEtatGh();
     var gh = donneesClient(), chemin = cheminSoiree(j);
@@ -2489,7 +3039,7 @@
     var s = soireeCourante(), jours = {}, reste = false;
     [s, etat.jourVu, isoPlus(s, -1)].forEach(function (j) { jours[j] = 1; });
     Object.keys(jours).forEach(function (j) {
-      if (!commandesDu(j).length || etatGhJour(j) === "ok") return;
+      if ((!commandesDu(j).length && !supprimeesDu(j).length && !journalDu(j).length) || etatGhJour(j) === "ok") return;
       reste = true; if (!ghEnCours[j]) sauverSoireeGitHub(j, true);
     });
     if (reste) autoGhProgrammer(120000);   // tant qu'un jour n'est pas sur GitHub, on réessaie
@@ -2545,9 +3095,12 @@
               if (x && c.heureInconnue) x.heureInconnue = true;
               return x;
             }).filter(Boolean);
-            if (!liste.length || (etat.jours[j] && etat.jours[j].commandes.length)) return n;
-            etat.jours[j] = { commandes: liste };
-            ecrireSuiviGh(j, { t: Date.now(), sha: r.sha, commit: null, h: empreinte(JSON.stringify(commandesDu(j))), attente: false, recupere: true });
+            if (!liste.length && !(Array.isArray(o.supprimees) && o.supprimees.length) && !(Array.isArray(o.journal) && o.journal.length)) return n;
+            if (etat.jours[j] && (etat.jours[j].commandes.length || (etat.jours[j].supprimees && etat.jours[j].supprimees.length))) return n;
+            var suppsR = (o.supprimees || []).map(validerCommande).filter(Boolean);
+            var journR = Array.isArray(o.journal) ? o.journal.slice(-500) : [];
+            etat.jours[j] = { commandes: liste, supprimees: suppsR, journal: journR };
+            ecrireSuiviGh(j, { t: Date.now(), sha: r.sha, commit: null, h: empreinteSoiree(j), attente: false, recupere: true });
             return n + 1;
           }).catch(function () { return n; });
         });
@@ -2570,7 +3123,7 @@
      etat « en_cours » (sauvegardes automatiques pendant la vente) ou « terminee » (« La vente est finie », ou soirée passée : à partir de 4 h) ;
      montants au franc près (packs, livraisons offertes ou payées, payé, à encaisser) ; objectif du soir et réponse de la cuisine. */
   function soireeTerminee(j) { return j < soireeCourante() || !!suiviLire(j).cloture; }
-  function empreinteSoiree(j) { return empreinte(JSON.stringify(commandesDu(j)) + (soireeTerminee(j) ? "|terminee" : "|en_cours") + "|" + JSON.stringify(objectifSoiree(j))); }   // la réponse de la cuisine arrivée après la sauvegarde la refait
+  function empreinteSoiree(j) { return empreinte(JSON.stringify(commandesDu(j)) + "|" + JSON.stringify(supprimeesDu(j)) + "|" + JSON.stringify(journalDu(j)) + (soireeTerminee(j) ? "|terminee" : "|en_cours") + "|" + JSON.stringify(objectifSoiree(j))); }   // la réponse de la cuisine ou l'historique arrivé après la sauvegarde la refait
   function montantsSoiree(cmds) {
     var m = { packs: 0, livraisons: 0, livraisonsOffertes: 0, total: 0, paye: 0, aEncaisser: 0, nonLivreNonPaye: 0 };
     cmds.forEach(function (c) {
@@ -2789,12 +3342,12 @@
     var m = s.split(" "); if (m.length % 2 === 0 && m.slice(0, m.length / 2).join(" ").toLowerCase() === m.slice(m.length / 2).join(" ").toLowerCase()) s = m.slice(0, m.length / 2).join(" ");
     return s;
   }
-  function chambreDansNom(s) {   // « A17 », « Ch A 17 », « Rés. B-13 » → Centre ; « 6-15 », « Sud 6 15 » → Sud (séparateur obligatoire)
-    var m = /^(?:ch(?:ambre)?\.?\s*)?(?:r[ée]s(?:idence)?\.?\s*)?([a-hj-r])\s*[-/. ]?\s*(\d{1,4})$/i.exec(s);
+  function chambreDansNom(s) {   // « A17 », « Ch A 17 », « Rés. T-13 » → Centre ; « 6-15 », « Sud 6 15 » → Sud (séparateur obligatoire)
+    var m = /^(?:ch(?:ambre)?\.?\s*)?(?:r[ée]s(?:idence)?\.?\s*)?([a-hj-rt])\s*[-/. ]?\s*(\d{1,4})$/i.exec(s);
     if (m) return { site: "C", res: m[1].toUpperCase(), chambre: m[2] };
     m = /^(?:sud\s*)?(?:r[ée]s(?:idence)?\.?\s*)?(\d{1,2})\s*[-/. ]\s*(\d{1,4})$/i.exec(s);
     if (m && SITES.S.residences.indexOf(String(Number(m[1]))) >= 0) return { site: "S", res: String(Number(m[1])), chambre: m[2] };
-    m = /^(.*\p{L}.*?)\s+(?:ch(?:ambre)?\s*)?([a-hj-r])\s*-?\s*(\d{1,4})$/iu.exec(s);   // « Annach F76 » : nom + chambre à la fin
+    m = /^(.*\p{L}.*?)\s+(?:ch(?:ambre)?\s*)?([a-hj-rt])\s*-?\s*(\d{1,4})$/iu.exec(s);   // « Annach F76 » : nom + chambre à la fin
     if (m) return { site: "C", res: m[2].toUpperCase(), chambre: m[3], nom: m[1] };
     m = /^(.*\p{L}.*?)\s+(?:sud\s*)?(\d{1,2})\s*[-/]\s*(\d{1,4})$/iu.exec(s);
     if (m && SITES.S.residences.indexOf(String(Number(m[2]))) >= 0) return { site: "S", res: String(Number(m[2])), chambre: m[3], nom: m[1] };
@@ -3299,9 +3852,11 @@
     for (var i = 0; i < decalage; i++) g.append(el("div", { class: "cal-vide" }));
     var nbJours = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
     for (var j = 1; j <= nbJours; j++) {
-      var iso = calMois.slice(0, 8) + p2(j), n = etat.jours[iso] ? etat.jours[iso].commandes.length : 0;
+      var iso = calMois.slice(0, 8) + p2(j), djC = etat.jours[iso];
+      var n = djC ? djC.commandes.length : 0, ns = djC && djC.supprimees ? djC.supprimees.length : 0, nj = djC && djC.journal ? djC.journal.length : 0;
+      var ind = n ? String(n) : (ns || nj ? "•" : "");
       var b = el("button", { type: "button", "data-iso": iso, class: (iso === auj ? "auj " : "") + (iso === etat.jourVu ? "vu" : ""),
-        "aria-label": nomJour(iso) + (n ? ", " + plur(n, "commande", "commandes") : "") }, String(j), el("small", { text: n ? String(n) : "" }));
+        "aria-label": nomJour(iso) + (n ? ", " + plur(n, "commande", "commandes") : ns ? ", " + plur(ns, "supprimée", "supprimées") : "") }, String(j), el("small", { text: ind }));
       if (iso > auj) b.disabled = true;
       g.append(b);
     }
