@@ -1130,7 +1130,7 @@
   "use strict";
 
   /* ---------- Données de référence ---------- */
-  var VERSION_PAGE = "atelier-commandes-v7-0-1";   // = VERSION de sw.js ; comparé à l'ouverture pour la mise à jour automatique
+  var VERSION_PAGE = "atelier-commandes-v7-0-2";   // = VERSION de sw.js ; comparé à l'ouverture pour la mise à jour automatique
   var CLE = "atelier_commandes_v1", CLE_UI = "atelier_commandes_ui_v1";
   var LETTRES = "ABCDEFGHJKLMNOPQRT".split("");                 // Centre : A à T, sans I ni S (bâtiment T ajouté en V7.0)
   var NOMBRES = []; for (var i = 1; i <= 17; i++) NOMBRES.push(String(i));   // Sud : 1 à 17
@@ -2223,12 +2223,12 @@
     var act = b.dataset.act, id = b.dataset.id, c = id ? trouver(id) : null, maintenant = Date.now(), jour = etat.jourVu;
     if (act === "livrer" || act === "groupe") vibrer(30);
     if (act === "livrer" && c) muter("Livrée : " + lieu(c), function () {
-      var av = snapshotCommande(c); c.livre = true; c.tl = maintenant; c.maj = maintenant;
-      enregistrerEvenement(jour, "livraison", c, av, snapshotCommande(c), ["Statut : En cours → Livrée"]);
+      c.livre = true; c.tl = maintenant; c.maj = maintenant;
+      enregistrerEvenement(jour, "livraison", c, null, null, ["Statut : En cours → Livrée"]);
     });
     else if (act === "remettre" && c) muter("Remise en attente : " + lieu(c), function () {
-      var av = snapshotCommande(c); c.livre = false; c.tl = null; c.maj = maintenant;
-      enregistrerEvenement(jour, "remise_en_attente", c, av, snapshotCommande(c), ["Statut : Livrée → En cours"]);
+      c.livre = false; c.tl = null; c.maj = maintenant;
+      enregistrerEvenement(jour, "remise_en_attente", c, null, null, ["Statut : Livrée → En cours"]);
     });
     else if (act === "supprimer" && c) { ouvrirConfirmSuppr(c); return; }
     else if (act === "histo" && c) { ouvrirHistoCommande(c.id); return; }
@@ -2236,18 +2236,18 @@
       var membres = etat.commandes.filter(function (x) { return !x.livre && x.site === b.dataset.site && x.res === b.dataset.res; });
       muter("Résidence " + b.dataset.res + " : " + plur(membres.length, "commande livrée", "commandes livrées"), function () {
         membres.forEach(function (x) {
-          var av = snapshotCommande(x); x.livre = true; x.tl = maintenant; x.maj = maintenant;
-          enregistrerEvenement(jour, "livraison", x, av, snapshotCommande(x), ["Statut : En cours → Livrée (tournée résidence " + b.dataset.res + ")"]);
+          x.livre = true; x.tl = maintenant; x.maj = maintenant;
+          enregistrerEvenement(jour, "livraison", x, null, null, ["Statut : En cours → Livrée (tournée résidence " + b.dataset.res + ")"]);
         });
       });
     }
     else if (act === "payer" && c) muter(c.paye ? "Marquée non payée : " + lieu(c) : "Payée : " + lieu(c), function () {
-      var av = snapshotCommande(c); c.paye = !c.paye; c.tp = c.paye ? maintenant : null; c.maj = maintenant;
-      enregistrerEvenement(jour, "paiement", c, av, snapshotCommande(c), ["Paiement : " + (av.paye ? "Payé → Non payé" : "Non payé → Payé")]);
+      var etaitPaye = !!c.paye; c.paye = !c.paye; c.tp = c.paye ? maintenant : null; c.maj = maintenant;
+      enregistrerEvenement(jour, "paiement", c, null, null, ["Paiement : " + (etaitPaye ? "Payé → Non payé" : "Non payé → Payé")]);
     });
     else if (act === "emballer" && c) {
-      var avE = snapshotCommande(c); c.emb = !c.emb; c.te = c.emb ? maintenant : null; c.maj = maintenant; vibrer(c.emb ? 25 : 10);
-      enregistrerEvenement(jour, "emballage", c, avE, snapshotCommande(c), [c.emb ? "Commande marquée emballée" : "Emballage annulé"]);
+      c.emb = !c.emb; c.te = c.emb ? maintenant : null; c.maj = maintenant; vibrer(c.emb ? 25 : 10);
+      enregistrerEvenement(jour, "emballage", c, null, null, [c.emb ? "Commande marquée emballée" : "Emballage annulé"]);
       sauver(); rendre(); noterChangement();
     }
     else if (act === "ecrire" && c) { ouvrirEcrire(c.id); }
@@ -2397,7 +2397,7 @@
   /* ---------- Fichier du jour : UN SEUL fichier JSON par jour ---------- */
   function suiviLire(j) { var s = etat.sauvegarde.jours && etat.sauvegarde.jours[j]; return s || { dernier: 0, depuis: 0 }; }
   function suiviEcrire(j, v) { if (!etat.sauvegarde.jours) etat.sauvegarde.jours = {}; etat.sauvegarde.jours[j] = v; }
-  function noterChangement() { var s = suiviLire(etat.jourVu); suiviEcrire(etat.jourVu, { dernier: s.dernier, depuis: s.depuis + 1 }); sauver(); }
+  function noterChangement() { var s = suiviLire(etat.jourVu); suiviEcrire(etat.jourVu, Object.assign({}, s, { dernier: s.dernier, depuis: s.depuis + 1 })); sauver(); }
   function instantane(tout) {
     var dj = jourStruct(etat, etat.jourVu);
     var o = { application: "ATELIER-COMMANDES", version: 3, exporteLe: new Date().toISOString(), jour: etat.jourVu, commandes: dj.commandes.slice(), supprimees: dj.supprimees.slice(), journal: dj.journal.slice(), bilan: bilanDe(dj.commandes) };
@@ -2417,7 +2417,7 @@
   function sauvegarderFichier(tout, suffixe) {   // renvoie le nom du fichier créé, ou null
     var nom = "atelier-commandes_" + (tout ? "TOUS-LES-JOURS_" + ymd(new Date()) : etat.jourVu) + (suffixe ? "_" + suffixe : "") + ".json";
     var ok = telecharger(nom, instantane(tout));
-    if (ok) { var maintenant = Date.now(); (tout ? Object.keys(etat.jours) : [etat.jourVu]).forEach(function (j) { suiviEcrire(j, { dernier: maintenant, depuis: 0 }); }); }
+    if (ok) { var maintenant = Date.now(); (tout ? Object.keys(etat.jours) : [etat.jourVu]).forEach(function (j) { var s = suiviLire(j); suiviEcrire(j, Object.assign({}, s, { dernier: maintenant, depuis: 0 })); }); }
     sauver();
     return ok ? nom : null;
   }
@@ -2994,7 +2994,7 @@
   function suiviGh(j) { var s = suiviLire(j); return s.gh || null; }
   function ecrireSuiviGh(j, gh) { var s = suiviLire(j); s.gh = gh; suiviEcrire(j, s); }
   var ghEnCours = {};
-  function sauverSoireeGitHub(j, silencieux) {   // -> promesse
+  function sauverSoireeGitHub(j, silencieux, garder) {   // -> promesse
     if (!donneesBranchees()) { if (!silencieux) retourGh("Branche d’abord la sauvegarde GitHub (Outils, « Sauvegarde GitHub »).", "erreur"); return Promise.resolve(false); }
     if (ghEnCours[j]) return Promise.resolve(false);
     var cmds = commandesDu(j), supps = supprimeesDu(j).slice(), journ = journalDu(j).slice();
@@ -3008,7 +3008,7 @@
     var gh = donneesClient(), chemin = cheminSoiree(j);
     var message = "Soirée du " + j + " : " + plur(b.commandes, "commande", "commandes") + ", " + b.crepes + " crêpes, " + fcfa(b.caEstime) + " estimés";
     function essai(sha, deuxieme) {
-      return gh.ecrire(chemin, texte, sha, message, true).catch(function (e) {
+      return gh.ecrire(chemin, texte, sha, message, !!garder).catch(function (e) {
         if (e && e.code === "conflit" && !deuxieme) return gh.lire(chemin).then(function (r) { return essai(r.sha, true); });
         throw e;
       });
@@ -3034,17 +3034,17 @@
     if (typeof ghEnCours === "undefined" || !ghEnCours) return;   // appel pendant le chargement, avant ce module
     clearTimeout(minuterieAutoGh); minuterieAutoGh = setTimeout(autoGh, delai == null ? 120000 : delai);
   }
-  function autoGh() {
+  function autoGh(garder) {
     if (!donneesBranchees()) return;
     var s = soireeCourante(), jours = {}, reste = false;
     [s, etat.jourVu, isoPlus(s, -1)].forEach(function (j) { jours[j] = 1; });
     Object.keys(jours).forEach(function (j) {
       if ((!commandesDu(j).length && !supprimeesDu(j).length && !journalDu(j).length) || etatGhJour(j) === "ok") return;
-      reste = true; if (!ghEnCours[j]) sauverSoireeGitHub(j, true);
+      reste = true; if (!ghEnCours[j]) sauverSoireeGitHub(j, true, !!garder);
     });
     if (reste) autoGhProgrammer(120000);   // tant qu'un jour n'est pas sur GitHub, on réessaie
   }
-  document.addEventListener("visibilitychange", function () { if (document.hidden) autoGhProgrammer(0); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { clearTimeout(minuterieAutoGh); autoGh(true); } });
   window.addEventListener("online", function () { autoGhProgrammer(2000); });
   function retourGh(message, type) { retourEn("retourGh", message, type); }
   function etatGhJour(j) {   // "ok" | "modifie" | "attente" | "aucun"
@@ -3112,12 +3112,12 @@
   }
   function reessayerGh() {
     if (!donneesBranchees()) return;
-    Object.keys(etat.sauvegarde.jours || {}).forEach(function (j) { var g = suiviGh(j); if (g && g.attente && !ghEnCours[j]) sauverSoireeGitHub(j, true); });
+    Object.keys(etat.sauvegarde.jours || {}).forEach(function (j) { var g = suiviGh(j); if (g && g.attente && !ghEnCours[j]) sauverSoireeGitHub(j, true, false); });
   }
   $("btnFinSoiree").addEventListener("click", function () {   // V6.14 : « La vente est finie » clôt la soirée (etat « terminee » dans le fichier)
     var j = etat.jourVu, s = suiviLire(j);
     if (!s.cloture && j === soireeCourante()) { s.cloture = Date.now(); suiviEcrire(j, s); sauver(); }
-    sauverSoireeGitHub(j, false);
+    sauverSoireeGitHub(j, false, false);
   });
   /* V6.14 : fichier de soirée complet (version 4), pour qu'un agent puisse faire un bilan de n'importe quelle période :
      etat « en_cours » (sauvegardes automatiques pendant la vente) ou « terminee » (« La vente est finie », ou soirée passée : à partir de 4 h) ;

@@ -1,4 +1,4 @@
-/* AUT-10 V1.2 · relais-github.js — lecture et écriture d'un fichier JSON dans un dépôt GitHub PRIVÉ (D-082)
+/* AUT-10 V1.3 · relais-github.js — lecture et écriture d'un fichier JSON dans un dépôt GitHub PRIVÉ (D-082)
    Utilisé par l'application « Commandes du soir » (index.html) et par l'écran cuisine (cuisine/index.html).
    - La clé d'accès n'est JAMAIS écrite dans ce fichier : elle est saisie sur le téléphone et passée à client().
    - Écriture vérifiée : GitHub renvoie l'empreinte (sha) du fichier enregistré ; on la recalcule ici à partir du texte
@@ -7,10 +7,12 @@
      (réponse 304, non décomptée de la limite de 5 000 requêtes par heure).
    V1.1 : option « keepalive » : l'envoi se termine même si l'application passe en arrière-plan (WhatsApp ouvert juste après).
    V1.2 : lister(dossier) : noms des fichiers d'un dossier ([] s'il n'existe pas), pour récupérer les soirées absentes du téléphone.
+   V1.3 : protection contre la limite 64 Kio (65 536 octets) de fetch({ keepalive: true }) sur Chromium/Safari : désactivation
+          automatique de keepalive au-delà de 60 000 octets + repli automatique sans keepalive en cas de rejet navigateur.
    Erreurs : objet { code, statut, message } avec code = reseau | cle | depot | conflit | limite | autre. */
 var RelaisGitHub = (function () {
   "use strict";
-  var API = "https://api.github.com", DELAI_MAX = 15000;
+  var API = "https://api.github.com", DELAI_MAX = 25000, LIMITE_KEEPALIVE = 60000;
 
   function octets(texte) { return new TextEncoder().encode(texte); }
   function versBase64(texte) {
@@ -47,13 +49,24 @@ var RelaisGitHub = (function () {
     var base = API + "/repos/" + encodeURIComponent(o.proprietaire) + "/" + encodeURIComponent(o.depot);
     function appel(methode, chemin, corps, entetes, garder) {
       var h = { "Authorization": "Bearer " + o.cle, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
-      if (corps) h["Content-Type"] = "application/json";
+      var charge = corps ? JSON.stringify(corps) : undefined;
+      if (charge) h["Content-Type"] = "application/json";
       for (var k in (entetes || {})) h[k] = entetes[k];
-      // délai maximal : sur un réseau mobile instable, une demande peut rester bloquée sans jamais répondre
-      var arret = window.AbortController ? new AbortController() : null, minuterie = arret ? setTimeout(function () { arret.abort(); }, DELAI_MAX) : null;
-      return fetch(base + chemin, { method: methode, headers: h, body: corps ? JSON.stringify(corps) : undefined, cache: "no-store", keepalive: !!garder, signal: arret ? arret.signal : undefined })
-        .then(function (rep) { clearTimeout(minuterie); return rep; },
-              function () { clearTimeout(minuterie); throw erreur("reseau", 0, "Pas de connexion internet (ou réseau trop lent)."); });
+      // V1.3 : keepalive échoue immédiatement au-delà de 64 Kio (ou si le budget global keepalive est saturé)
+      var utiliserKeepalive = !!(garder && (!charge || octets(charge).length < LIMITE_KEEPALIVE));
+      function lancer(ka) {
+        // délai maximal : sur un réseau mobile instable, une demande peut rester bloquée sans jamais répondre
+        var arret = window.AbortController ? new AbortController() : null, expire = false;
+        var minuterie = arret ? setTimeout(function () { expire = true; arret.abort(); }, DELAI_MAX) : null;
+        return fetch(base + chemin, { method: methode, headers: h, body: charge, cache: "no-store", keepalive: ka, signal: arret ? arret.signal : undefined })
+          .then(function (rep) { clearTimeout(minuterie); return rep; },
+                function () {
+                  clearTimeout(minuterie);
+                  if (ka && !expire) return lancer(false);   // repli sans keepalive (limite 64 Kio ou budget navigateur)
+                  throw erreur("reseau", 0, "Pas de connexion internet (ou réseau trop lent).");
+                });
+      }
+      return lancer(utiliserKeepalive);
     }
     function cheminFichier(chemin) { return "/contents/" + chemin.split("/").map(encodeURIComponent).join("/"); }
 
