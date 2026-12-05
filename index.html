@@ -1130,7 +1130,7 @@
   "use strict";
 
   /* ---------- Données de référence ---------- */
-  var VERSION_PAGE = "atelier-commandes-v7-0-2";   // = VERSION de sw.js ; comparé à l'ouverture pour la mise à jour automatique
+  var VERSION_PAGE = "atelier-commandes-v7-0-3";   // = VERSION de sw.js ; comparé à l'ouverture pour la mise à jour automatique
   var CLE = "atelier_commandes_v1", CLE_UI = "atelier_commandes_ui_v1";
   var LETTRES = "ABCDEFGHJKLMNOPQRT".split("");                 // Centre : A à T, sans I ni S (bâtiment T ajouté en V7.0)
   var NOMBRES = []; for (var i = 1; i <= 17; i++) NOMBRES.push(String(i));   // Sud : 1 à 17
@@ -2853,7 +2853,7 @@
     var affiche = String(montant).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
     return "Coucou 🥞 Voici votre lien Wave pour régler votre commande chez *L’Atelier des Crêpes* :\n\n" +
       "💳 Montant à régler : *" + affiche + " FCFA*\n" +
-      "🔗 *_Payer en un clic avec Wave :_*\n" +
+      "🔗 *_Payer en un clic avec Wave_*\n" +
       WAVE_LIEN + montant + "\n\n" +
       "Merci beaucoup pour votre confiance 🤎";
   }
@@ -3016,7 +3016,7 @@
     var shaConnu = avant.sha ? Promise.resolve(avant.sha) : gh.lire(chemin).then(function (r) { return r.sha; });
     return shaConnu.then(function (sha) { return essai(sha, false); }).then(function (r) {
       if (!r.verifie) throw { code: "autre", message: "GitHub n’a pas confirmé l’enregistrement." };
-      ecrireSuiviGh(j, { t: Date.now(), sha: r.sha, commit: r.commit, h: h, attente: false, v: 4, fini: fini });
+      ecrireSuiviGh(j, { t: Date.now(), sha: r.sha, commit: r.commit, h: h, attente: false, v: 5, fini: fini });
       delete ghEnCours[j]; sauver(); majEtatGh(); rendreBilan();
       if (!silencieux) { retourGh("Sauvegardé sur GitHub et vérifié à " + heureDe(Date.now()) + ".", "ok"); vibrer(30); }
       return true;
@@ -3047,11 +3047,19 @@
   document.addEventListener("visibilitychange", function () { if (document.hidden) { clearTimeout(minuterieAutoGh); autoGh(true); } });
   window.addEventListener("online", function () { autoGhProgrammer(2000); });
   function retourGh(message, type) { retourEn("retourGh", message, type); }
+  function derniereModifJour(j) {
+    var max = 0;
+    commandesDu(j).forEach(function (c) { var x = Math.max(c.maj || 0, c.t || 0); if (x > max) max = x; });
+    supprimeesDu(j).forEach(function (c) { var x = Math.max(c.ts || 0, c.maj || 0, c.t || 0); if (x > max) max = x; });
+    journalDu(j).forEach(function (ev) { if ((ev.t || 0) > max) max = ev.t || 0; });
+    return max;
+  }
   function etatGhJour(j) {   // "ok" | "modifie" | "attente" | "aucun"
     var g = suiviGh(j); if (!g) return "aucun";
     if (g.attente) return "attente";
     if (g.h === empreinteSoiree(j)) return "ok";
     if (!g.v && g.h === empreinte(JSON.stringify(commandesDu(j))) && j < isoPlus(soireeCourante(), -1)) return "ok";   // ancienne sauvegarde (version 3) d'un jour passé, inchangé
+    if (g.v !== 5 && g.sha && j < isoPlus(soireeCourante(), -1) && derniereModifJour(j) <= (g.t || 0)) return "ok";   // V7.0.3 : soirées passées sauvegardées avant l'empreinte stable (V6.14–V7.0.2), non modifiées depuis
     return "modifie";
   }
   function majEtatGh() {
@@ -3100,7 +3108,7 @@
             var suppsR = (o.supprimees || []).map(validerCommande).filter(Boolean);
             var journR = Array.isArray(o.journal) ? o.journal.slice(-500) : [];
             etat.jours[j] = { commandes: liste, supprimees: suppsR, journal: journR };
-            ecrireSuiviGh(j, { t: Date.now(), sha: r.sha, commit: null, h: empreinteSoiree(j), attente: false, recupere: true });
+            ecrireSuiviGh(j, { t: Date.now(), sha: r.sha, commit: null, h: empreinteSoiree(j), attente: false, v: 5, recupere: true });
             return n + 1;
           }).catch(function () { return n; });
         });
@@ -3123,7 +3131,19 @@
      etat « en_cours » (sauvegardes automatiques pendant la vente) ou « terminee » (« La vente est finie », ou soirée passée : à partir de 4 h) ;
      montants au franc près (packs, livraisons offertes ou payées, payé, à encaisser) ; objectif du soir et réponse de la cuisine. */
   function soireeTerminee(j) { return j < soireeCourante() || !!suiviLire(j).cloture; }
-  function empreinteSoiree(j) { return empreinte(JSON.stringify(commandesDu(j)) + "|" + JSON.stringify(supprimeesDu(j)) + "|" + JSON.stringify(journalDu(j)) + (soireeTerminee(j) ? "|terminee" : "|en_cours") + "|" + JSON.stringify(objectifSoiree(j))); }   // la réponse de la cuisine ou l'historique arrivé après la sauvegarde la refait
+  function empreinteSoiree(j) {   // V7.0.3 : empreinte stable propre au jour j (ne dépend plus de soireeCourante() ni de l'objectif mouvant du jour)
+    var supps = supprimeesDu(j), journ = journalDu(j);
+    var coche = (typeof objCui !== "undefined" && objCui && objCui.coches) ? (objCui.coches[j] || null) : null;
+    var reel = (typeof obj !== "undefined" && obj && obj.reels && obj.reels[j] != null) ? obj.reels[j] : null;
+    var paq = (typeof obj !== "undefined" && obj && obj.paquets && obj.paquets[j] != null) ? obj.paquets[j] : null;
+    return empreinte(JSON.stringify(commandesDu(j))
+      + (supps.length ? "|s:" + JSON.stringify(supps) : "")
+      + (journ.length ? "|j:" + JSON.stringify(journ) : "")
+      + (soireeTerminee(j) ? "|terminee" : "|en_cours")
+      + (coche ? "|c:" + (coche.atteint ? "1" : "0") : "")
+      + (reel != null ? "|r:" + reel : "")
+      + (paq != null ? "|p:" + paq : ""));
+  }
   function montantsSoiree(cmds) {
     var m = { packs: 0, livraisons: 0, livraisonsOffertes: 0, total: 0, paye: 0, aEncaisser: 0, nonLivreNonPaye: 0 };
     cmds.forEach(function (c) {

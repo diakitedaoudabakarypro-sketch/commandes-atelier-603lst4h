@@ -10,7 +10,7 @@ var MESSAGES_ENVOIS = [
   "semaine": 1,
   "variante": 1,
   "rubrique": "",
-  "texte": "Coucou famille 🤎✨ On repart en douceur ce lundi : une petite douceur pour bien commencer la semaine ?\n\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n📦 *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (10 crêpes à partager)\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livraison chaude en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander directement sur WhatsApp :_*\nhttps://wa.me/2250713030212"
+  "texte": "Coucou famille 🤎✨\nOn repart en douceur ce lundi :\nune petite douceur pour bien démarrer la semaine ?\n\n✨ *Nos formules du soir*\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n📦 *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander directement_*\nhttps://wa.me/2250713030212"
  },
  {
   "id": "w1g",
@@ -19,7 +19,7 @@ var MESSAGES_ENVOIS = [
   "semaine": 1,
   "variante": 1,
   "rubrique": "",
-  "texte": "Coucou famille 🤎✨ On repart en douceur ce lundi : une petite douceur pour bien commencer la semaine ?\n\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n📦 *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (10 crêpes à partager)\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livraison chaude en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander en privé sur WhatsApp :_*\nhttps://wa.me/2250713030212\n👥 *_Invitez vos voisins de couloir dans le groupe :_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
+  "texte": "Coucou famille 🤎✨\nOn repart en douceur ce lundi :\nune petite douceur pour bien démarrer la semaine ?\n\n✨ *Nos formules du soir*\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n📦 *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander en privé_*\nhttps://wa.me/2250713030212\n\n👥 *_Inviter vos voisins dans le groupe_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
  },
  {
   "id": "w2p",
@@ -28,7 +28,7 @@ var MESSAGES_ENVOIS = [
   "semaine": 2,
   "variante": 1,
   "rubrique": "",
-  "texte": "Coucou mes adorables 🥞✨ Le mardi, c'est crêpes : votre rendez-vous de la semaine est arrivé !\n\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella — 5 crêpes, pour vous ou pour deux\n📦 *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (10 crêpes à partager)\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livraison chaude en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander directement sur WhatsApp :_*\nhttps://wa.me/2250713030212"
+  "texte": "Coucou mes adorables 🥞✨\nLe mardi, c'est crêpes :\nvotre rendez-vous de la semaine est arrivé !\n\n✨ *Nos formules du soir*\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n📦 *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander directement_*\nhttps://wa.me/2250713030212"
  },
  {
   "id": "w2g",
@@ -37,7 +37,7 @@ var MESSAGES_ENVOIS = [
   "semaine": 2,
   "variante": 1,
   "rubrique": "",
-  "texte": "Coucou mes adorables 🥞✨ Le mardi, c'est crêpes : votre rendez-vous de la semaine est arrivé !\n\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella — 5 crêpes, pour vous ou pour deux\n📦 *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (10 crêpes à partager)\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livraison chaude en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander en privé sur WhatsApp :_*\nhttps://wa.me/2250713030212\n👥 *_Invitez vos voisins de couloir dans le groupe :_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
+  "texte": "Coucou mes adorables 🥞✨\nLe mardi, c'est crêpes :\nvotre rendez-vous de la semaine est arrivé !\n\n✨ *Nos formules du soir*\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n📦 *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander en privé_*\nhttps://wa.me/2250713030212\n\n👥 *_Inviter vos voisins dans le groupe_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
  },
  {
   "id": "w3p",
@@ -46,7 +46,7 @@ var MESSAGES_ENVOIS = [
   "semaine": 3,
   "variante": 1,
   "rubrique": "",
-  "texte": "Coucou famille 🤎 Mi-semaine, on souffle : offrez-vous la grande pause de ce mercredi soir 🌙\n\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (10 crêpes à partager)\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livraison chaude en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander directement sur WhatsApp :_*\nhttps://wa.me/2250713030212"
+  "texte": "Coucou famille 🤎\nMi-semaine, on souffle :\noffrez-vous la pause gourmande de ce soir 🌙\n\n✨ *Nos formules du soir*\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander directement_*\nhttps://wa.me/2250713030212"
  },
  {
   "id": "w3g",
@@ -55,7 +55,7 @@ var MESSAGES_ENVOIS = [
   "semaine": 3,
   "variante": 1,
   "rubrique": "",
-  "texte": "Coucou famille 🤎 Mi-semaine, on souffle : offrez-vous la grande pause de ce mercredi soir 🌙\n\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (10 crêpes à partager)\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livraison chaude en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander en privé sur WhatsApp :_*\nhttps://wa.me/2250713030212\n👥 *_Invitez vos voisins de couloir dans le groupe :_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
+  "texte": "Coucou famille 🤎\nMi-semaine, on souffle :\noffrez-vous la pause gourmande de ce soir 🌙\n\n✨ *Nos formules du soir*\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander en privé_*\nhttps://wa.me/2250713030212\n\n👥 *_Inviter vos voisins dans le groupe_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
  },
  {
   "id": "w4p",
@@ -64,7 +64,7 @@ var MESSAGES_ENVOIS = [
   "semaine": 4,
   "variante": 1,
   "rubrique": "",
-  "texte": "Coucou mes adorables 📚✨ Les révisions, ça creuse : restez concentrés, on vous livre en chambre.\n\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella — la pause pour vous\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (10 crêpes à partager) — pour réviser à plusieurs\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livraison chaude en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander directement sur WhatsApp :_*\nhttps://wa.me/2250713030212"
+  "texte": "Coucou mes adorables 📚✨\nLes révisions, ça creuse :\nrestez concentrés, on vous livre en chambre.\n\n✨ *Nos formules du soir*\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander directement_*\nhttps://wa.me/2250713030212"
  },
  {
   "id": "w4g",
@@ -73,7 +73,7 @@ var MESSAGES_ENVOIS = [
   "semaine": 4,
   "variante": 1,
   "rubrique": "",
-  "texte": "Coucou mes adorables 📚✨ Les révisions, ça creuse : restez concentrés, on vous livre en chambre.\n\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella — la pause pour vous\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (10 crêpes à partager) — pour réviser à plusieurs\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livraison chaude en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander en privé sur WhatsApp :_*\nhttps://wa.me/2250713030212\n👥 *_Invitez vos voisins de couloir dans le groupe :_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
+  "texte": "Coucou mes adorables 📚✨\nLes révisions, ça creuse :\nrestez concentrés, on vous livre en chambre.\n\n✨ *Nos formules du soir*\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander en privé_*\nhttps://wa.me/2250713030212\n\n👥 *_Inviter vos voisins dans le groupe_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
  },
  {
   "id": "w5p",
@@ -82,7 +82,7 @@ var MESSAGES_ENVOIS = [
   "semaine": 5,
   "variante": 1,
   "rubrique": "",
-  "texte": "Coucou famille 🎉🤎 C'est vendredi : on se fait plaisir avec le MÉGA, le préféré des clients !\n\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (10 crêpes à partager) — le préféré des clients\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livraison chaude en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander directement sur WhatsApp :_*\nhttps://wa.me/2250713030212"
+  "texte": "Coucou famille 🎉🤎\nC'est vendredi, on se fait plaisir :\ncraquez pour le MÉGA, le préféré des clients !\n\n✨ *Nos formules du soir*\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander directement_*\nhttps://wa.me/2250713030212"
  },
  {
   "id": "w5g",
@@ -91,7 +91,7 @@ var MESSAGES_ENVOIS = [
   "semaine": 5,
   "variante": 1,
   "rubrique": "",
-  "texte": "Coucou famille 🎉🤎 C'est vendredi : on se fait plaisir avec le MÉGA, le préféré des clients !\n\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (10 crêpes à partager) — le préféré des clients\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livraison chaude en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander en privé sur WhatsApp :_*\nhttps://wa.me/2250713030212\n👥 *_Invitez vos voisins de couloir dans le groupe :_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
+  "texte": "Coucou famille 🎉🤎\nC'est vendredi, on se fait plaisir :\ncraquez pour le MÉGA, le préféré des clients !\n\n✨ *Nos formules du soir*\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander en privé_*\nhttps://wa.me/2250713030212\n\n👥 *_Inviter vos voisins dans le groupe_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
  },
  {
   "id": "w6p",
@@ -100,7 +100,7 @@ var MESSAGES_ENVOIS = [
   "semaine": 6,
   "variante": 1,
   "rubrique": "",
-  "texte": "Coucou mes adorables 🎬🍿 Ce samedi soir : une chambrée, un film… et des crêpes livrées en chambre.\n\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella — pour un film à deux\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (10 crêpes à partager) — pour toute la chambrée\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livraison chaude en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander directement sur WhatsApp :_*\nhttps://wa.me/2250713030212"
+  "texte": "Coucou mes adorables 🎬🍿\nCe samedi soir, une chambrée et un film…\navec des crêpes chaudes livrées en chambre ✨\n\n✨ *Nos formules du soir*\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander directement_*\nhttps://wa.me/2250713030212"
  },
  {
   "id": "w6g",
@@ -109,7 +109,7 @@ var MESSAGES_ENVOIS = [
   "semaine": 6,
   "variante": 1,
   "rubrique": "",
-  "texte": "Coucou mes adorables 🎬🍿 Ce samedi soir : une chambrée, un film… et des crêpes livrées en chambre.\n\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella — pour un film à deux\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (10 crêpes à partager) — pour toute la chambrée\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livraison chaude en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander en privé sur WhatsApp :_*\nhttps://wa.me/2250713030212\n👥 *_Invitez vos voisins de couloir dans le groupe :_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
+  "texte": "Coucou mes adorables 🎬🍿\nCe samedi soir, une chambrée et un film…\navec des crêpes chaudes livrées en chambre ✨\n\n✨ *Nos formules du soir*\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander en privé_*\nhttps://wa.me/2250713030212\n\n👥 *_Inviter vos voisins dans le groupe_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
  },
  {
   "id": "w7p",
@@ -118,7 +118,7 @@ var MESSAGES_ENVOIS = [
   "semaine": 0,
   "variante": 1,
   "rubrique": "",
-  "texte": "Coucou famille 🫶🏾 Dimanche, on ralentit et on se fait du bien. Merci pour votre fidélité cette semaine 🤎\n\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n📦 *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (10 crêpes à partager)\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livraison chaude en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander directement sur WhatsApp :_*\nhttps://wa.me/2250713030212"
+  "texte": "Coucou famille 🫶🏾\nDimanche, on ralentit et on se fait du bien.\nMerci pour votre fidélité toute cette semaine 🤎\n\n✨ *Nos formules du soir*\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n📦 *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander directement_*\nhttps://wa.me/2250713030212"
  },
  {
   "id": "w7g",
@@ -127,7 +127,7 @@ var MESSAGES_ENVOIS = [
   "semaine": 0,
   "variante": 1,
   "rubrique": "",
-  "texte": "Coucou famille 🫶🏾 Dimanche, on ralentit et on se fait du bien. Merci pour votre fidélité cette semaine 🤎\n\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n📦 *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (10 crêpes à partager)\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livraison chaude en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander en privé sur WhatsApp :_*\nhttps://wa.me/2250713030212\n👥 *_Invitez vos voisins de couloir dans le groupe :_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
+  "texte": "Coucou famille 🫶🏾\nDimanche, on ralentit et on se fait du bien.\nMerci pour votre fidélité toute cette semaine 🤎\n\n✨ *Nos formules du soir*\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n📦 *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander en privé_*\nhttps://wa.me/2250713030212\n\n👥 *_Inviter vos voisins dans le groupe_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
  },
  {
   "id": "w8p",
@@ -136,7 +136,7 @@ var MESSAGES_ENVOIS = [
   "semaine": 1,
   "variante": 2,
   "rubrique": "",
-  "texte": "Coucou famille 🤎 Lundi, une petite envie de douceur ? 🥞 Une crêpe à l'unité ou un pack gourmand : faites-vous plaisir !\n\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella — *−150 FCFA* par rapport à l'unité\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella — *−100 FCFA* par rapport à l'unité\n📦 *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (10 crêpes à partager) — *−300 FCFA* par rapport à l'unité\n💡 Un pack revient toujours moins cher que les mêmes crêpes à l'unité\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livraison chaude en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander directement sur WhatsApp :_*\nhttps://wa.me/2250713030212"
+  "texte": "Coucou famille 🤎\nLundi, une petite envie de douceur ? 🥞\nÀ l'unité ou en pack, faites-vous plaisir !\n\n✨ *Nos formules du soir*\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n📦 *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n💡 Jusqu'à *300 FCFA* économisés par pack vs à l'unité\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander directement_*\nhttps://wa.me/2250713030212"
  },
  {
   "id": "w8g",
@@ -145,7 +145,7 @@ var MESSAGES_ENVOIS = [
   "semaine": 1,
   "variante": 2,
   "rubrique": "",
-  "texte": "Coucou famille 🥞 Lundi, une petite envie de douceur ? Une crêpe à l'unité ou un pack gourmand : faites-vous plaisir !\n\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella — *−150 FCFA* par rapport à l'unité\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella — *−100 FCFA* par rapport à l'unité\n📦 *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (10 crêpes à partager) — *−300 FCFA* par rapport à l'unité\n💡 Un pack revient toujours moins cher que les mêmes crêpes à l'unité\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livraison chaude en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander en privé sur WhatsApp :_*\nhttps://wa.me/2250713030212\n👥 *_Invitez vos voisins de couloir dans le groupe :_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
+  "texte": "Coucou famille 🤎\nLundi, une petite envie de douceur ? 🥞\nÀ l'unité ou en pack, faites-vous plaisir !\n\n✨ *Nos formules du soir*\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n📦 *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n💡 Jusqu'à *300 FCFA* économisés par pack vs à l'unité\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander en privé_*\nhttps://wa.me/2250713030212\n\n👥 *_Inviter vos voisins dans le groupe_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
  },
  {
   "id": "w9p",
@@ -154,7 +154,7 @@ var MESSAGES_ENVOIS = [
   "semaine": 2,
   "variante": 2,
   "rubrique": "",
-  "texte": "Coucou famille 🤎 Mardi soir, restez bien au chaud en chambre 🛵 Vous commandez sur WhatsApp, on s'occupe du reste avec plaisir !\n\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n📦 *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (10 crêpes à partager)\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livraison chaude en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander directement sur WhatsApp :_*\nhttps://wa.me/2250713030212"
+  "texte": "Coucou mes adorables 🛵\nMardi soir, restez au chaud en chambre :\nvous commandez, on s'occupe du reste ✨\n\n✨ *Nos formules du soir*\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n📦 *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander directement_*\nhttps://wa.me/2250713030212"
  },
  {
   "id": "w9g",
@@ -163,7 +163,7 @@ var MESSAGES_ENVOIS = [
   "semaine": 2,
   "variante": 2,
   "rubrique": "",
-  "texte": "Coucou mes adorables 🛵 Restez bien au chaud en chambre : vous commandez sur WhatsApp, on s'occupe du reste avec plaisir !\n\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n📦 *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (10 crêpes à partager)\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livraison chaude en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander en privé sur WhatsApp :_*\nhttps://wa.me/2250713030212\n👥 *_Invitez vos voisins de couloir dans le groupe :_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
+  "texte": "Coucou mes adorables 🛵\nMardi soir, restez au chaud en chambre :\nvous commandez, on s'occupe du reste ✨\n\n✨ *Nos formules du soir*\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n📦 *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander en privé_*\nhttps://wa.me/2250713030212\n\n👥 *_Inviter vos voisins dans le groupe_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
  },
  {
   "id": "w10p",
@@ -172,7 +172,7 @@ var MESSAGES_ENVOIS = [
   "semaine": 3,
   "variante": 2,
   "rubrique": "",
-  "texte": "Coucou famille 🤎 Mercredi soir, et si on partageait un bon moment ? 🥞 Le MÉGA, c'est 10 crêpes chaudes à savourer entre voisins ou amis.\n\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (10 crêpes à partager) — le préféré des clients\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livraison chaude en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander en privé sur WhatsApp :_*\nhttps://wa.me/2250713030212\n👥 *_Rejoignez le groupe L'Atelier des Crêpes (offres en avant-première) :_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
+  "texte": "Coucou la famille 🥞\nMercredi soir, on partage un bon moment ?\nSavourez un MÉGA chaud entre amis ou voisins ✨\n\n✨ *Nos formules du soir*\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander en privé_*\nhttps://wa.me/2250713030212\n\n👥 *_Rejoindre le groupe L'Atelier des Crêpes_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
  },
  {
   "id": "w10g",
@@ -181,7 +181,7 @@ var MESSAGES_ENVOIS = [
   "semaine": 3,
   "variante": 2,
   "rubrique": "",
-  "texte": "Coucou la famille 🥞 Et si on partageait un bon moment ce mercredi ? Le MÉGA, c'est 10 crêpes chaudes à savourer entre voisins ou amis.\n\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (10 crêpes à partager) — le préféré des clients\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livraison chaude en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander en privé sur WhatsApp :_*\nhttps://wa.me/2250713030212\n👥 *_Rejoignez le groupe L'Atelier des Crêpes (offres en avant-première) :_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
+  "texte": "Coucou la famille 🥞\nMercredi soir, on partage un bon moment ?\nSavourez un MÉGA chaud entre amis ou voisins ✨\n\n✨ *Nos formules du soir*\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander en privé_*\nhttps://wa.me/2250713030212\n\n👥 *_Rejoindre le groupe L'Atelier des Crêpes_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
  },
  {
   "id": "so1p",
@@ -190,7 +190,7 @@ var MESSAGES_ENVOIS = [
   "semaine": "",
   "variante": 1,
   "rubrique": "soiree",
-  "texte": "🔥 *C'EST OUVERT !* 🔥\n\nCoucou la famille 🥞 Les crêpes chaudes sont en préparation rien que pour vous !\n\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n📦 *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (10 crêpes à partager)\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livraison chaude en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n🧾 Envoyez simplement : *votre pack + votre chambre + votre moyen de paiement* 👇\n📲 *_Commander directement sur WhatsApp :_*\nhttps://wa.me/2250713030212\n👥 *_Invitez vos voisins de couloir dans le groupe :_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
+  "texte": "🔥 *C'EST OUVERT !* 🔥\n\nCoucou la famille 🥞\nLes crêpes chaudes sont en préparation\nrien que pour vous ce soir ✨\n\n✨ *Nos formules du soir*\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n📦 *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🧾 Envoyez : *pack + chambre + paiement*\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander directement_*\nhttps://wa.me/2250713030212\n\n👥 *_Inviter vos voisins dans le groupe_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
  },
  {
   "id": "so1g",
@@ -199,7 +199,7 @@ var MESSAGES_ENVOIS = [
   "semaine": "",
   "variante": 1,
   "rubrique": "soiree",
-  "texte": "🔥 *C'EST OUVERT !* 🔥\n\nCoucou la famille 🥞 Les crêpes chaudes sont en préparation rien que pour vous !\n\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n📦 *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (10 crêpes à partager)\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livraison chaude en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n🧾 Envoyez simplement : *votre pack + votre chambre + votre moyen de paiement* 👇\n📲 *_Commander directement sur WhatsApp :_*\nhttps://wa.me/2250713030212\n👥 *_Invitez vos voisins de couloir dans le groupe :_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
+  "texte": "🔥 *C'EST OUVERT !* 🔥\n\nCoucou la famille 🥞\nLes crêpes chaudes sont en préparation\nrien que pour vous ce soir ✨\n\n✨ *Nos formules du soir*\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n📦 *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n📦 *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🧾 Envoyez : *pack + chambre + paiement*\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander directement_*\nhttps://wa.me/2250713030212\n\n👥 *_Inviter vos voisins dans le groupe_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
  },
  {
   "id": "so2g",
@@ -208,7 +208,7 @@ var MESSAGES_ENVOIS = [
   "semaine": "",
   "variante": 1,
   "rubrique": "soiree",
-  "texte": "🛵 *Cité Sud, on arrive vers 20h30 !*\n\nCoucou le Sud 🥞 Il est encore temps de réserver vos crêpes chaudes pour ce soir !\n🎁 Livraison offerte avec le *MÉGA* (*1 500 FCFA*, 10 crêpes à partager) · sinon *200 FCFA* par chambre.\n\n📲 *_Commander maintenant sur WhatsApp :_*\nhttps://wa.me/2250713030212"
+  "texte": "🛵 *Cité Sud, on arrive vers 20h30 !*\n\nCoucou le Sud 🥞\nIl est encore temps de réserver vos crêpes chaudes !\n• Offerte avec le *MÉGA* · *1 500 FCFA*\n• Sinon : *200 FCFA* par chambre\n\n📲 *_Commander maintenant_*\nhttps://wa.me/2250713030212"
  },
  {
   "id": "so3g",
@@ -217,7 +217,7 @@ var MESSAGES_ENVOIS = [
   "semaine": "",
   "variante": 1,
   "rubrique": "soiree",
-  "texte": "⏳ *Dernier appel de la soirée !*\n\nCoucou la famille 🥞 Nous préparons les toutes dernières commandes de la soirée : si une envie de crêpes vous tente encore, c'est le moment !\n\n📲 *_Commander avant la fermeture :_*\nhttps://wa.me/2250713030212"
+  "texte": "⏳ *Dernier appel de la soirée !*\n\nCoucou la famille 🥞\nNous préparons les dernières commandes :\nsi une envie de crêpes vous tente, c'est le moment !\n\n📲 *_Commander avant la fermeture_*\nhttps://wa.me/2250713030212"
  },
  {
   "id": "so4g",
@@ -226,7 +226,7 @@ var MESSAGES_ENVOIS = [
   "semaine": "",
   "variante": 1,
   "rubrique": "soiree",
-  "texte": "🙏 *MERCI pour cette belle soirée !*\n\nVous avez encore été au rendez-vous ce soir et ça nous fait vraiment chaud au cœur 🥰🤎\n*L'ATELIER DES CRÊPES* ferme ses portes pour ce soir.\n\nLa prochaine ouverture sera annoncée ici en premier 🔔\n👥 *_Invitez vos voisins de couloir dans le groupe :_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
+  "texte": "🙏 *MERCI pour cette belle soirée !*\n\nVous avez encore été au rendez-vous ce soir\net ça nous fait vraiment chaud au cœur 🥰🤎\n*L'ATELIER DES CRÊPES* ferme pour ce soir.\n\nLa prochaine ouverture sera annoncée ici en premier 🔔\n\n👥 *_Inviter vos voisins dans le groupe_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
  },
  {
   "id": "nc1p",
@@ -235,7 +235,7 @@ var MESSAGES_ENVOIS = [
   "semaine": "",
   "variante": 1,
   "rubrique": "soiree",
-  "texte": "Coucou 😊 Merci chaleureusement pour votre commande chez *L'Atelier des Crêpes*, elle est bien enregistrée ! 🥞\n\nPour ne plus avoir à nous chercher quand l'envie de crêpes vous prend, rejoignez notre groupe : nous y partageons nos ouvertures, nos heures de livraison et toutes nos nouveautés en avant-première 🔔\n👥 *_Rejoindre le groupe L'Atelier des Crêpes :_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Pour vos prochaines commandes :_*\nhttps://wa.me/2250713030212"
+  "texte": "Coucou 😊\nMerci chaleureusement pour votre commande\nchez *L'Atelier des Crêpes*, elle est bien enregistrée ! 🥞\n\nRejoignez notre groupe pour nos ouvertures,\nnos horaires et nos nouveautés en avant-première 🔔\n\n👥 *_Rejoindre le groupe L'Atelier des Crêpes_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Pour vos prochaines commandes_*\nhttps://wa.me/2250713030212"
  },
  {
   "id": "ap1p",
@@ -244,7 +244,7 @@ var MESSAGES_ENVOIS = [
   "semaine": "",
   "variante": 1,
   "rubrique": "apres",
-  "texte": "Coucou 🥰\n\nUn grand merci à toutes celles et ceux qui se sont régalés avec nous hier soir ! 🥞🤎\n\nVotre avis compte énormément pour nous : qu'avez-vous préféré ? Y a-t-il quelque chose que nous pouvons améliorer ? Écrivez-nous en privé, nous lisons chacun de vos messages 🙏\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Nous répondre sur WhatsApp :_*\nhttps://wa.me/2250713030212\n👥 *_Partager le groupe à vos amis :_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
+  "texte": "Coucou 🥰\n\nUn grand merci à toutes celles et ceux\nqui se sont régalés avec nous hier soir ! 🥞🤎\n\nVotre avis compte énormément pour nous :\nqu'avez-vous préféré ? Que pouvons-nous améliorer ?\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Nous répondre sur WhatsApp_*\nhttps://wa.me/2250713030212\n\n👥 *_Partager le groupe à vos amis_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
  },
  {
   "id": "ap1g",
@@ -253,7 +253,7 @@ var MESSAGES_ENVOIS = [
   "semaine": "",
   "variante": 1,
   "rubrique": "apres",
-  "texte": "Coucou 🥰\n\nUn grand merci à toutes celles et ceux qui se sont régalés avec nous hier soir ! 🥞🤎\n\nVotre avis compte énormément pour nous : qu'avez-vous préféré ? Y a-t-il quelque chose que nous pouvons améliorer ? Écrivez-nous en privé, nous lisons chacun de vos messages 🙏\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Nous répondre sur WhatsApp :_*\nhttps://wa.me/2250713030212\n👥 *_Partager le groupe à vos amis :_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
+  "texte": "Coucou 🥰\n\nUn grand merci à toutes celles et ceux\nqui se sont régalés avec nous hier soir ! 🥞🤎\n\nVotre avis compte énormément pour nous :\nqu'avez-vous préféré ? Que pouvons-nous améliorer ?\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Nous répondre sur WhatsApp_*\nhttps://wa.me/2250713030212\n\n👥 *_Partager le groupe à vos amis_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG"
  },
  {
   "id": "ap2p",
@@ -262,7 +262,7 @@ var MESSAGES_ENVOIS = [
   "semaine": "",
   "variante": 1,
   "rubrique": "apres",
-  "texte": "Coucou famille 🙏 Merci beaucoup pour votre patience. Nous avons à cœur de vous servir toujours mieux chaque soir.\n\nDites-nous en toute simplicité ce que nous pouvons améliorer : votre avis nous aide énormément 🤎\n\n📲 *_Nous écrire sur WhatsApp :_*\nhttps://wa.me/2250713030212"
+  "texte": "Coucou famille 🙏\nMerci beaucoup pour votre patience.\nNous avons à cœur de vous servir toujours mieux chaque soir.\n\nDites-nous simplement ce que nous pouvons améliorer :\nvotre avis nous aide énormément 🤎\n\n📲 *_Nous écrire sur WhatsApp_*\nhttps://wa.me/2250713030212"
  },
  {
   "id": "ap2g",
@@ -271,7 +271,7 @@ var MESSAGES_ENVOIS = [
   "semaine": "",
   "variante": 1,
   "rubrique": "apres",
-  "texte": "🙏 *Merci pour votre patience*\n\nCoucou la famille 🤎 Merci d'avoir patienté avec nous. Nous avons à cœur de vous servir toujours mieux chaque soir.\nN'hésitez pas à nous dire ce que nous pouvons améliorer : votre retour compte vraiment pour nous !\n\n📲 *_Nous écrire en privé :_*\nhttps://wa.me/2250713030212"
+  "texte": "🙏 *Merci pour votre patience*\n\nCoucou la famille 🤎\nMerci d'avoir patienté avec nous.\nNous avons à cœur de vous servir toujours mieux chaque soir.\n\nVotre retour compte vraiment pour nous :\ndites-nous ce que nous pouvons améliorer 🙏\n\n📲 *_Nous écrire en privé_*\nhttps://wa.me/2250713030212"
  },
  {
   "id": "f1p",
@@ -280,7 +280,7 @@ var MESSAGES_ENVOIS = [
   "semaine": "",
   "variante": 1,
   "rubrique": "apres",
-  "texte": "Coucou famille 🙏 L'Atelier fait une petite pause ce soir, il n'y aura pas de livraison. Merci beaucoup pour votre compréhension 🤎\n\nNous annoncerons la prochaine ouverture dans le groupe 🔔\n👥 *_Rejoindre le groupe L'Atelier des Crêpes :_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG\n📲 *_Une question ? Écrivez-nous :_*\nhttps://wa.me/2250713030212"
+  "texte": "Coucou famille 🙏\nL'Atelier fait une petite pause ce soir :\npas de livraison, merci pour votre compréhension 🤎\n\nLa prochaine ouverture sera annoncée dans le groupe 🔔\n\n👥 *_Rejoindre le groupe L'Atelier des Crêpes_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG\n\n📲 *_Nous écrire en privé_*\nhttps://wa.me/2250713030212"
  },
  {
   "id": "f1g",
@@ -289,7 +289,7 @@ var MESSAGES_ENVOIS = [
   "semaine": "",
   "variante": 1,
   "rubrique": "apres",
-  "texte": "🌙 *Pas de crêpes ce soir*\n\nCoucou la famille 🙏 L'Atelier fait une petite pause ce soir, il n'y aura donc pas de livraison. Merci beaucoup pour votre compréhension 🤎\n\nNous vous annoncerons la prochaine ouverture ici en premier 🔔\n\n📲 *_Une question ? Écrivez-nous en privé :_*\nhttps://wa.me/2250713030212"
+  "texte": "🌙 *Pas de crêpes ce soir*\n\nCoucou la famille 🙏\nL'Atelier fait une petite pause ce soir :\npas de livraison, merci pour votre compréhension 🤎\n\nLa prochaine ouverture sera annoncée ici en premier 🔔\n\n📲 *_Nous écrire en privé_*\nhttps://wa.me/2250713030212"
  },
  {
   "id": "vd1g",
@@ -298,7 +298,7 @@ var MESSAGES_ENVOIS = [
   "semaine": "",
   "variante": 1,
   "rubrique": "video",
-  "texte": "Coucou famille 🤎✨ On repart en douceur ce lundi : une petite douceur pour bien commencer la semaine ?\n\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (le préféré des clients)\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livré en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander directement sur WhatsApp :_*\nhttps://wa.me/2250713030212",
+  "texte": "Coucou famille 🤎✨\nOn repart en douceur ce lundi :\nune petite douceur pour bien commencer la semaine ?\n\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander directement_*\nhttps://wa.me/2250713030212",
   "jour": 1
  },
  {
@@ -308,7 +308,7 @@ var MESSAGES_ENVOIS = [
   "semaine": "",
   "variante": 1,
   "rubrique": "video",
-  "texte": "Coucou mes adorables 🥞✨ Le mardi, c'est crêpes : votre rendez-vous de la semaine est arrivé !\n\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella (au lieu de *900 FCFA* à l'unité)\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (le préféré des clients)\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livré en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : chaque commande compte ! Après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander directement sur WhatsApp :_*\nhttps://wa.me/2250713030212",
+  "texte": "Coucou mes adorables 🥞✨\nLe mardi, c'est crêpes :\nvotre rendez-vous de la semaine est arrivé !\n\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander directement_*\nhttps://wa.me/2250713030212",
   "jour": 2
  },
  {
@@ -318,7 +318,7 @@ var MESSAGES_ENVOIS = [
   "semaine": "",
   "variante": 1,
   "rubrique": "video",
-  "texte": "Coucou famille 🤎 Mi-semaine, on souffle : offrez-vous la grande pause de ce mercredi soir 🌙\n\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella, 10 crêpes, le préféré des clients (*300 FCFA* de moins qu'à l'unité)\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livré en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander directement sur WhatsApp :_*\nhttps://wa.me/2250713030212",
+  "texte": "Coucou famille 🤎\nMi-semaine, on souffle :\noffrez-vous la grande pause de ce mercredi soir 🌙\n\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander directement_*\nhttps://wa.me/2250713030212",
   "jour": 3
  },
  {
@@ -328,7 +328,7 @@ var MESSAGES_ENVOIS = [
   "semaine": "",
   "variante": 1,
   "rubrique": "video",
-  "texte": "Coucou mes adorables 📚✨ Les révisions, ça creuse : restez concentrés, on vous livre en chambre.\n\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella, pour une pause gourmande\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella, pour tenir toute la soirée (le préféré des clients)\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livré en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander directement sur WhatsApp :_*\nhttps://wa.me/2250713030212",
+  "texte": "Coucou mes adorables 📚✨\nLes révisions, ça creuse :\nrestez concentrés, on vous livre en chambre.\n\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander directement_*\nhttps://wa.me/2250713030212",
   "jour": 4
  },
  {
@@ -338,7 +338,7 @@ var MESSAGES_ENVOIS = [
   "semaine": "",
   "variante": 1,
   "rubrique": "video",
-  "texte": "Coucou famille 🎉🤎 C'est vendredi : on se fait plaisir avec le MÉGA, le préféré des clients !\n\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella, 10 crêpes (*300 FCFA* de moins qu'à l'unité), livraison offerte au Centre comme au Sud\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livré en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander directement sur WhatsApp :_*\nhttps://wa.me/2250713030212",
+  "texte": "Coucou famille 🎉🤎\nC'est vendredi :\non se fait plaisir avec le MÉGA, le préféré des clients !\n\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander directement_*\nhttps://wa.me/2250713030212",
   "jour": 5
  },
  {
@@ -348,7 +348,7 @@ var MESSAGES_ENVOIS = [
   "semaine": "",
   "variante": 1,
   "rubrique": "video",
-  "texte": "Coucou mes adorables 🎬🍿 Ce samedi soir : une chambrée, un film… et des crêpes livrées en chambre.\n\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella, le film à deux\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella, la grande soirée (le préféré des clients)\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livré en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander directement sur WhatsApp :_*\nhttps://wa.me/2250713030212",
+  "texte": "Coucou mes adorables 🎬🍿\nCe samedi soir :\nune chambrée, un film… et des crêpes livrées en chambre.\n\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander directement_*\nhttps://wa.me/2250713030212",
   "jour": 6
  },
  {
@@ -358,7 +358,7 @@ var MESSAGES_ENVOIS = [
   "semaine": "",
   "variante": 1,
   "rubrique": "video",
-  "texte": "Coucou famille 🫶🏾 Dimanche, on ralentit et on se fait du bien. Merci pour votre fidélité cette semaine 🤎\n\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (le préféré des clients)\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livré en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander directement sur WhatsApp :_*\nhttps://wa.me/2250713030212",
+  "texte": "Coucou famille 🫶🏾\nDimanche, on ralentit et on se fait du bien. Merci pour votre fidélité cette semaine 🤎\n\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander directement_*\nhttps://wa.me/2250713030212",
   "jour": 0
  },
  {
@@ -368,7 +368,7 @@ var MESSAGES_ENVOIS = [
   "semaine": "",
   "variante": 1,
   "rubrique": "video",
-  "texte": "Coucou mes adorables 🥞✨ L'ATELIER DES CRÊPES, le plaisir du soir livré en chambre. Préparées à la main, le soir même.\n\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella (le préféré des clients)\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 Livré en chambre : *Centre dès 19h30* · *Sud dès 20h30*\n🎁 Livraison offerte : Centre dès le *MAXI* · Sud avec le *MÉGA*\n💬 Sinon, livraison par chambre : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes, nous vous offrons 1 crêpe (MINI), 2 crêpes (MAXI) ou 1 pack MINI (MÉGA)*\n\n📲 *_Commander directement sur WhatsApp :_*\nhttps://wa.me/2250713030212\n👥 *_Rejoindre le groupe L'Atelier des Crêpes :_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG",
+  "texte": "Coucou mes adorables 🥞✨\nL'ATELIER DES CRÊPES, le plaisir du soir livré en chambre. Préparées à la main, le soir même.\n\n⭐ *MAXI · 800 FCFA* : 2 🥞 Nature + 3 🍫 Nutella\n⭐ *MÉGA · 1 500 FCFA* : 4 🥞 Nature + 6 🍫 Nutella\n📦 *MINI · 500 FCFA* : 3 🥞 Nature + 1 🍫 Nutella\n🥞 À l'unité : Nature *150 FCFA* · 🍫 Nutella *200 FCFA*\n\n🛵 *Livraison chaude en chambre*\n• Centre dès *19h30* · Sud dès *20h30*\n• Offerte : Centre dès *MAXI* · Sud avec *MÉGA*\n• Sinon : *100 FCFA* au Centre · *200 FCFA* au Sud\n💳 Wave · Orange Money · MTN · Moov · Espèces\n\n🏅 *Fidélité : après 6 commandes*\n1 crêpe en MINI · 2 en MAXI · 1 MINI en MÉGA\n\n📲 *_Commander directement_*\nhttps://wa.me/2250713030212\n\n👥 *_Rejoindre le groupe L'Atelier des Crêpes_*\nhttps://chat.whatsapp.com/KgsF8HcOfr08o2GEBuiESG",
   "jour": "p"
  }
 ];
